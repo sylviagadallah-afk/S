@@ -244,6 +244,17 @@
     margin-bottom: 14px;
   }
 
+  .wait-box {
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    color: #fde68a;
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 14px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
   .progress-wrap {
     margin-bottom: 14px;
   }
@@ -317,13 +328,13 @@
   }
 
   .tab-btn {
-    flex: 1 1 120px;
-    padding: 10px 12px;
+    flex: 1 1 100px;
+    padding: 10px 10px;
     border-radius: 12px;
     border: 1px solid var(--border-subtle);
     background: #0b0f1c;
     color: var(--text-muted);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
     font-family: inherit;
@@ -355,6 +366,59 @@
     background: rgba(251, 191, 36, 0.14);
     color: var(--accent-amber);
     border: 1px solid rgba(251, 191, 36, 0.35);
+  }
+
+  .toggle-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .toggle-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .toggle-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent-cyan);
+    margin-bottom: 3px;
+  }
+
+  .toggle-text {
+    font-size: 13px;
+    color: var(--text-main);
+    line-height: 1.45;
+  }
+
+  .toggle-btn {
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+
+  .toggle-on {
+    background: rgba(52, 211, 153, 0.18);
+    color: var(--accent-emerald);
+    border-color: rgba(52, 211, 153, 0.45);
+  }
+
+  .toggle-off {
+    background: rgba(251, 113, 133, 0.14);
+    color: var(--accent-rose);
+    border-color: rgba(251, 113, 133, 0.35);
   }
 
   .submission-card {
@@ -422,9 +486,9 @@
   var ADMIN_PASS = "E3dady";
 
   var STORAGE_KEYS = {
-    config: "verifying_config_v2",
-    submissions: "verifying_submissions_v2",
-    session: "verifying_session_v2"
+    config: "verifying_config_v3",
+    submissions: "verifying_submissions_v3",
+    session: "verifying_session_v3"
   };
 
   var QUESTIONS = [
@@ -446,14 +510,19 @@
 
   function loadConfig() {
     var saved = safeParse(localStorage.getItem(STORAGE_KEYS.config), {});
+    var vis = Array.isArray(saved.visibleQuestions) && saved.visibleQuestions.length === QUESTIONS.length
+      ? saved.visibleQuestions.map(Boolean)
+      : [true, true, true, true, true];
     return {
-      webhookUrl: (saved.webhookUrl || "").trim()
+      webhookUrl: (saved.webhookUrl || "").trim(),
+      visibleQuestions: vis
     };
   }
 
   function saveConfig(cfg) {
     localStorage.setItem(STORAGE_KEYS.config, JSON.stringify({
-      webhookUrl: (cfg.webhookUrl || "").trim()
+      webhookUrl: (cfg.webhookUrl || "").trim(),
+      visibleQuestions: cfg.visibleQuestions
     }));
   }
 
@@ -496,8 +565,9 @@
     session: loadSession(),
     view: "player",
     adminAuthenticated: false,
-    adminTab: "settings",
-    errorMsg: ""
+    adminTab: "questions",
+    errorMsg: "",
+    infoMsg: ""
   };
 
   function escapeHtml(str) {
@@ -507,6 +577,16 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function getActiveIndices() {
+    var arr = [];
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      if (state.config.visibleQuestions[i]) {
+        arr.push(i);
+      }
+    }
+    return arr;
   }
 
   function sendToGoogleSheet(payload) {
@@ -524,6 +604,35 @@
     }).catch(function () {
       return { sent: false, reason: "network_error" };
     });
+  }
+
+  function syncRemoteState() {
+    var url = (state.config.webhookUrl || "").trim();
+    if (!url) return Promise.resolve();
+    return fetch(url + (url.indexOf("?") === -1 ? "?action=getConfig" : "&action=getConfig"))
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (data && Array.isArray(data.visibleQuestions) && data.visibleQuestions.length === QUESTIONS.length) {
+          state.config.visibleQuestions = data.visibleQuestions.map(Boolean);
+          saveConfig(state.config);
+          render();
+        }
+      })
+      .catch(function () {});
+  }
+
+  function pushConfigToRemote() {
+    var url = (state.config.webhookUrl || "").trim();
+    if (!url) return;
+    fetch(url, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "saveConfig",
+        visibleQuestions: state.config.visibleQuestions
+      })
+    }).catch(function () {});
   }
 
   function render() {
@@ -550,7 +659,7 @@
         '<section class="panel">' +
           '<span class="badge">verifying</span>' +
           '<h1 class="panel-title">verifying</h1>' +
-          '<p class="panel-desc">اكتبي الاسم المستعار (Nickname) للإجابة على الأسئلة الخمسة.</p>' +
+          '<p class="panel-desc">اكتبي الاسم المستعار (Nickname) للإجابة على الأسئلة.</p>' +
           errHtml +
           '<div class="field-group">' +
             '<label class="field-label" for="nicknameInput">الاسم المستعار (Nickname)</label>' +
@@ -572,6 +681,22 @@
         state.session.completed = false;
         saveSession(state.session);
         render();
+      };
+      return;
+    }
+
+    var activeIndices = getActiveIndices();
+
+    if (activeIndices.length === 0) {
+      container.innerHTML =
+        '<section class="panel">' +
+          '<span class="badge">verifying</span>' +
+          '<div class="wait-box">لا توجد أسئلة متاحة حالياً. انتظروا إتاحة السؤال من مشرفة السيمنار ثم اضغطي تحديث.</div>' +
+          '<button type="button" id="refreshStateBtn" class="btn btn-primary">تحديث الصفحة</button>' +
+        '</section>';
+
+      document.getElementById("refreshStateBtn").onclick = function () {
+        syncRemoteState().then(render);
       };
       return;
     }
@@ -609,40 +734,42 @@
       return;
     }
 
-    var idx = state.session.stepIndex;
-    var pct = Math.round(((idx + 1) / QUESTIONS.length) * 100);
-    var currentAnswer = state.session.answers[idx] || "";
+    var step = Math.max(0, Math.min(activeIndices.length - 1, state.session.stepIndex));
+    state.session.stepIndex = step;
+    var realQIndex = activeIndices[step];
+    var pct = Math.round(((step + 1) / activeIndices.length) * 100);
+    var currentAnswer = state.session.answers[realQIndex] || "";
 
     container.innerHTML =
       '<section class="panel">' +
         '<div class="progress-wrap">' +
           '<div class="progress-meta">' +
             '<span class="participant-name">' + escapeHtml(state.session.nickname) + '</span>' +
-            '<span>السؤال ' + (idx + 1) + ' من ' + QUESTIONS.length + ' (' + pct + '%)</span>' +
+            '<span>السؤال ' + (step + 1) + ' من ' + activeIndices.length + ' (' + pct + '%)</span>' +
           '</div>' +
           '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
         '</div>' +
         errHtml +
         '<div class="clue-card">' +
-          '<div class="clue-tag">سؤال ' + (idx + 1) + '</div>' +
-          '<p class="clue-question">' + escapeHtml(QUESTIONS[idx]) + '</p>' +
+          '<div class="clue-tag">سؤال ' + (realQIndex + 1) + '</div>' +
+          '<p class="clue-question">' + escapeHtml(QUESTIONS[realQIndex]) + '</p>' +
         '</div>' +
         '<div class="field-group">' +
           '<label class="field-label" for="answerInput">إجابتك</label>' +
           '<textarea id="answerInput" class="textarea-control" placeholder="اكتبي إجابتك هنا...">' + escapeHtml(currentAnswer) + '</textarea>' +
         '</div>' +
         '<div class="action-row">' +
-          (idx > 0 ? '<button type="button" id="prevQuestionBtn" class="btn btn-secondary">السابق</button>' : '') +
-          '<button type="button" id="nextQuestionBtn" class="btn btn-primary">' + (idx === QUESTIONS.length - 1 ? 'إرسال الإجابات' : 'التالي') + '</button>' +
+          (step > 0 ? '<button type="button" id="prevQuestionBtn" class="btn btn-secondary">السابق</button>' : '') +
+          '<button type="button" id="nextQuestionBtn" class="btn btn-primary">' + (step === activeIndices.length - 1 ? 'إرسال الإجابات' : 'التالي') + '</button>' +
         '</div>' +
       '</section>';
 
     var prevBtn = document.getElementById("prevQuestionBtn");
     if (prevBtn) {
       prevBtn.onclick = function () {
-        state.session.answers[idx] = document.getElementById("answerInput").value;
+        state.session.answers[realQIndex] = document.getElementById("answerInput").value;
         state.errorMsg = "";
-        state.session.stepIndex = Math.max(0, idx - 1);
+        state.session.stepIndex = Math.max(0, step - 1);
         saveSession(state.session);
         render();
       };
@@ -655,11 +782,11 @@
         render();
         return;
       }
-      state.session.answers[idx] = val;
+      state.session.answers[realQIndex] = val;
       state.errorMsg = "";
 
-      if (idx < QUESTIONS.length - 1) {
-        state.session.stepIndex = idx + 1;
+      if (step < activeIndices.length - 1) {
+        state.session.stepIndex = step + 1;
         saveSession(state.session);
         render();
       } else {
@@ -681,13 +808,14 @@
 
   function renderAdmin(container) {
     var errHtml = state.errorMsg ? '<div class="error-box">' + escapeHtml(state.errorMsg) + '</div>' : '';
+    var infoHtml = state.infoMsg ? '<div class="info-box">' + escapeHtml(state.infoMsg) + '</div>' : '';
 
     if (!state.adminAuthenticated) {
       container.innerHTML =
         '<section class="panel">' +
           '<span class="badge">verifying</span>' +
           '<h2 class="panel-title">تسجيل دخول الأدمن</h2>' +
-          '<p class="panel-desc">أدخلي بريد وكلمة مرور الأدمن لربط Google Sheets واستعراض الردود.</p>' +
+          '<p class="panel-desc">أدخلي بريد وكلمة مرور الأدمن للتحكم في إظهار الأسئلة وربط Google Sheets.</p>' +
           errHtml +
           '<div class="field-group">' +
             '<label class="field-label" for="adminEmailInput">البريد الإلكتروني للأدمن</label>' +
@@ -705,8 +833,9 @@
         var pw = (document.getElementById("adminPassInput").value || "").trim();
         if (em === ADMIN_EMAIL && pw === ADMIN_PASS) {
           state.errorMsg = "";
+          state.infoMsg = "";
           state.adminAuthenticated = true;
-          state.adminTab = "settings";
+          state.adminTab = "questions";
           render();
         } else {
           state.errorMsg = "بيانات الدخول غير صحيحة.";
@@ -718,23 +847,45 @@
 
     var isConnected = Boolean((state.config.webhookUrl || "").trim());
     var statusBadge = isConnected
-      ? '<span class="status-pill status-connected">● CONNECTED — Google Sheets Webhook</span>'
-      : '<span class="status-pill status-local">● LOCAL ONLY — لم يُضف رابط Webhook بعد</span>';
+      ? '<span class="status-pill status-connected">● CONNECTED — Google Sheets</span>'
+      : '<span class="status-pill status-local">● LOCAL ONLY</span>';
 
     var bodyHtml = "";
-    if (state.adminTab === "settings") {
+    if (state.adminTab === "questions") {
+      var listHtml = QUESTIONS.map(function (qText, idx) {
+        var isVis = Boolean(state.config.visibleQuestions[idx]);
+        return '<div class="toggle-card">' +
+          '<div class="toggle-info">' +
+            '<div class="toggle-title">سؤال ' + (idx + 1) + '</div>' +
+            '<div class="toggle-text">' + escapeHtml(qText) + '</div>' +
+          '</div>' +
+          '<button type="button" data-qidx="' + idx + '" class="toggle-btn ' + (isVis ? 'toggle-on' : 'toggle-off') + '">' +
+            (isVis ? 'ظاهر الآن ✓' : 'مخفي ✕') +
+          '</button>' +
+        '</div>';
+      }).join("");
+
+      bodyHtml =
+        '<p class="panel-desc">اضغطي على أي سؤال لإظهاره أو إخفائه فوراً:</p>' +
+        listHtml +
+        '<div class="action-row">' +
+          '<button type="button" id="showAllQBtn" class="btn btn-secondary">إظهار الكل</button>' +
+          '<button type="button" id="hideAllQBtn" class="btn btn-secondary">إخفاء الكل</button>' +
+        '</div>';
+    } else if (state.adminTab === "settings") {
       bodyHtml =
         '<div class="field-group">' +
           '<label class="field-label" for="cfgWebhookUrl">رابط Google Apps Script Web App (/exec)</label>' +
           '<input id="cfgWebhookUrl" type="url" dir="ltr" class="input-control" placeholder="https://script.google.com/macros/s/.../exec" value="' + escapeHtml(state.config.webhookUrl) + '" />' +
         '</div>' +
-        '<button type="button" id="saveAdminCfgBtn" class="btn btn-primary">حفظ الإعدادات</button>';
+        '<button type="button" id="saveAdminCfgBtn" class="btn btn-primary">حفظ الرابط</button>';
     } else {
       if (state.submissions.length === 0) {
         bodyHtml = '<p class="panel-desc">لا توجد إجابات مسجلة محلياً حتى الآن.</p>';
       } else {
         bodyHtml = state.submissions.map(function (sub) {
           var qItems = (sub.answers || []).map(function (ans, i) {
+            if (!ans) return "";
             return '<div class="answer-item">' +
               '<span class="answer-q">سؤال ' + (i + 1) + ': ' + escapeHtml(QUESTIONS[i] || "") + '</span>' +
               '<div class="answer-a">' + escapeHtml(ans) + '</div>' +
@@ -768,8 +919,10 @@
           statusBadge +
         '</div>' +
         errHtml +
+        infoHtml +
         '<div class="tabs-bar">' +
-          '<button type="button" id="tabSettingsBtn" class="tab-btn ' + (state.adminTab === "settings" ? "active" : "") + '">إعدادات الشيت</button>' +
+          '<button type="button" id="tabQuestionsBtn" class="tab-btn ' + (state.adminTab === "questions" ? "active" : "") + '">إظهار الأسئلة</button>' +
+          '<button type="button" id="tabSettingsBtn" class="tab-btn ' + (state.adminTab === "settings" ? "active" : "") + '">ربط الشيت</button>' +
           '<button type="button" id="tabResponsesBtn" class="tab-btn ' + (state.adminTab === "responses" ? "active" : "") + '">الردود (' + state.submissions.length + ')</button>' +
         '</div>' +
         bodyHtml +
@@ -778,31 +931,71 @@
         '</div>' +
       '</section>';
 
+    document.getElementById("tabQuestionsBtn").onclick = function () {
+      state.adminTab = "questions";
+      state.errorMsg = "";
+      state.infoMsg = "";
+      render();
+    };
+
     document.getElementById("tabSettingsBtn").onclick = function () {
       state.adminTab = "settings";
       state.errorMsg = "";
+      state.infoMsg = "";
       render();
     };
 
     document.getElementById("tabResponsesBtn").onclick = function () {
       state.adminTab = "responses";
       state.errorMsg = "";
+      state.infoMsg = "";
       render();
     };
+
+    var toggleBtns = container.querySelectorAll(".toggle-btn");
+    for (var i = 0; i < toggleBtns.length; i++) {
+      toggleBtns[i].onclick = function () {
+        var idx = Number(this.getAttribute("data-qidx"));
+        state.config.visibleQuestions[idx] = !state.config.visibleQuestions[idx];
+        saveConfig(state.config);
+        pushConfigToRemote();
+        state.infoMsg = "تم تحديث حالة السؤال " + (idx + 1) + ".";
+        render();
+      };
+    }
+
+    var showAllBtn = document.getElementById("showAllQBtn");
+    if (showAllBtn) {
+      showAllBtn.onclick = function () {
+        state.config.visibleQuestions = [true, true, true, true, true];
+        saveConfig(state.config);
+        pushConfigToRemote();
+        state.infoMsg = "تم إظهار جميع الأسئلة.";
+        render();
+      };
+    }
+
+    var hideAllBtn = document.getElementById("hideAllQBtn");
+    if (hideAllBtn) {
+      hideAllBtn.onclick = function () {
+        state.config.visibleQuestions = [false, false, false, false, false];
+        saveConfig(state.config);
+        pushConfigToRemote();
+        state.infoMsg = "تم إخفاء جميع الأسئلة.";
+        render();
+      };
+    }
 
     var saveCfgBtn = document.getElementById("saveAdminCfgBtn");
     if (saveCfgBtn) {
       saveCfgBtn.onclick = function () {
         var wh = (document.getElementById("cfgWebhookUrl").value || "").trim();
-        state.config = { webhookUrl: wh };
+        state.config.webhookUrl = wh;
         saveConfig(state.config);
+        pushConfigToRemote();
         state.errorMsg = "";
+        state.infoMsg = "تم حفظ رابط الشيت بنجاح.";
         render();
-        var infoDiv = document.createElement("div");
-        infoDiv.className = "info-box";
-        infoDiv.style.marginTop = "12px";
-        infoDiv.textContent = "تم حفظ الإعدادات بنجاح.";
-        container.firstChild.appendChild(infoDiv);
       };
     }
 
@@ -811,6 +1004,7 @@
       clearBtn.onclick = function () {
         state.submissions = [];
         saveSubmissions([]);
+        state.infoMsg = "تم مسح السجل المحلي.";
         render();
       };
     }
@@ -819,6 +1013,7 @@
       state.adminAuthenticated = false;
       state.view = "player";
       state.errorMsg = "";
+      state.infoMsg = "";
       render();
     };
   }
@@ -827,6 +1022,7 @@
   if (adminToggle) {
     adminToggle.onclick = function () {
       state.errorMsg = "";
+      state.infoMsg = "";
       if (state.view === "admin") {
         state.view = "player";
       } else {
@@ -837,9 +1033,13 @@
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", render);
+    document.addEventListener("DOMContentLoaded", function () {
+      render();
+      syncRemoteState();
+    });
   } else {
     render();
+    syncRemoteState();
   }
 })();
 </script>
