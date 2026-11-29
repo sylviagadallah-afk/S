@@ -484,6 +484,7 @@
 
   var ADMIN_EMAIL = "Admin@seminar2026";
   var ADMIN_PASS = "E3dady";
+  var DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycby8h9FMxJ46-PKM99dodmwzLT7sOCy2WdjkTiL9W71/exec";
 
   var STORAGE_KEYS = {
     config: "verifying_config_v3",
@@ -508,20 +509,29 @@
     }
   }
 
+  function getActiveWebhookUrl() {
+    var savedUrl = state && state.config && typeof state.config.webhookUrl === "string"
+      ? state.config.webhookUrl.trim()
+      : "";
+    return savedUrl || DEFAULT_WEBHOOK_URL;
+  }
+
   function loadConfig() {
     var saved = safeParse(localStorage.getItem(STORAGE_KEYS.config), {});
     var vis = Array.isArray(saved.visibleQuestions) && saved.visibleQuestions.length === QUESTIONS.length
       ? saved.visibleQuestions.map(Boolean)
       : [true, true, true, true, true];
+    var savedUrl = (saved.webhookUrl || "").trim();
     return {
-      webhookUrl: (saved.webhookUrl || "").trim(),
+      webhookUrl: savedUrl || DEFAULT_WEBHOOK_URL,
       visibleQuestions: vis
     };
   }
 
   function saveConfig(cfg) {
+    var finalUrl = (cfg.webhookUrl || "").trim() || DEFAULT_WEBHOOK_URL;
     localStorage.setItem(STORAGE_KEYS.config, JSON.stringify({
-      webhookUrl: (cfg.webhookUrl || "").trim(),
+      webhookUrl: finalUrl,
       visibleQuestions: cfg.visibleQuestions
     }));
   }
@@ -590,7 +600,7 @@
   }
 
   function sendToGoogleSheet(payload) {
-    var url = (state.config.webhookUrl || "").trim();
+    var url = getActiveWebhookUrl();
     if (!url) {
       return Promise.resolve({ sent: false, reason: "no_webhook" });
     }
@@ -607,7 +617,7 @@
   }
 
   function syncRemoteState() {
-    var url = (state.config.webhookUrl || "").trim();
+    var url = getActiveWebhookUrl();
     if (!url) return Promise.resolve();
     return fetch(url + (url.indexOf("?") === -1 ? "?action=getConfig" : "&action=getConfig"))
       .then(function (res) { return res.json(); })
@@ -622,7 +632,7 @@
   }
 
   function pushConfigToRemote() {
-    var url = (state.config.webhookUrl || "").trim();
+    var url = getActiveWebhookUrl();
     if (!url) return;
     fetch(url, {
       method: "POST",
@@ -845,7 +855,8 @@
       return;
     }
 
-    var isConnected = Boolean((state.config.webhookUrl || "").trim());
+    var activeUrl = getActiveWebhookUrl();
+    var isConnected = Boolean(activeUrl);
     var statusBadge = isConnected
       ? '<span class="status-pill status-connected">● CONNECTED — Google Sheets</span>'
       : '<span class="status-pill status-local">● LOCAL ONLY</span>';
@@ -876,7 +887,7 @@
       bodyHtml =
         '<div class="field-group">' +
           '<label class="field-label" for="cfgWebhookUrl">رابط Google Apps Script Web App (/exec)</label>' +
-          '<input id="cfgWebhookUrl" type="url" dir="ltr" class="input-control" placeholder="https://script.google.com/macros/s/.../exec" value="' + escapeHtml(state.config.webhookUrl) + '" />' +
+          '<input id="cfgWebhookUrl" type="url" dir="ltr" class="input-control" placeholder="https://script.google.com/macros/s/.../exec" value="' + escapeHtml(activeUrl) + '" />' +
         '</div>' +
         '<button type="button" id="saveAdminCfgBtn" class="btn btn-primary">حفظ الرابط</button>';
     } else {
@@ -989,7 +1000,7 @@
     var saveCfgBtn = document.getElementById("saveAdminCfgBtn");
     if (saveCfgBtn) {
       saveCfgBtn.onclick = function () {
-        var wh = (document.getElementById("cfgWebhookUrl").value || "").trim();
+        var wh = (document.getElementById("cfgWebhookUrl").value || "").trim() || DEFAULT_WEBHOOK_URL;
         state.config.webhookUrl = wh;
         saveConfig(state.config);
         pushConfigToRemote();
