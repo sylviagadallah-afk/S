@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>قضية 01 — الباحثة عن الحقيقة | CASE 01 // TRUTH SEEKER</title>
+<title>verifying</title>
 <style>
   :root {
     --bg-dark: #090c14;
@@ -91,9 +91,11 @@
   }
 
   .brand-ar {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 800;
     color: var(--text-main);
+    direction: ltr;
+    text-align: left;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -105,7 +107,7 @@
     color: var(--accent-cyan);
     font-weight: 700;
     direction: ltr;
-    text-align: right;
+    text-align: left;
   }
 
   .btn {
@@ -147,12 +149,6 @@
     background: rgba(148, 163, 184, 0.12);
     color: var(--text-main);
     border: 1px solid var(--border-subtle);
-  }
-
-  .btn-success {
-    background: rgba(52, 211, 153, 0.16);
-    color: var(--accent-emerald);
-    border: 1px solid rgba(52, 211, 153, 0.4);
   }
 
   .btn-danger {
@@ -224,7 +220,7 @@
   }
 
   .textarea-control {
-    min-height: 105px;
+    min-height: 110px;
     resize: vertical;
   }
 
@@ -239,12 +235,12 @@
   }
 
   .info-box {
-    background: rgba(56, 189, 248, 0.1);
-    border: 1px solid rgba(56, 189, 248, 0.28);
-    color: #bae6fd;
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #a7f3d0;
     border-radius: 12px;
-    padding: 10px 12px;
-    font-size: 13px;
+    padding: 12px 14px;
+    font-size: 14px;
     margin-bottom: 14px;
   }
 
@@ -255,9 +251,16 @@
   .progress-meta {
     display: flex;
     justify-content: space-between;
-    font-size: 12px;
+    align-items: center;
+    font-size: 13px;
     color: var(--text-muted);
     margin-bottom: 6px;
+    gap: 8px;
+  }
+
+  .participant-name {
+    font-weight: 800;
+    color: var(--text-main);
   }
 
   .progress-track {
@@ -401,8 +404,8 @@
     <div class="brand-group">
       <div class="brand-icon">🔍</div>
       <div class="brand-titles">
-        <div class="brand-ar">قضية 01 — الباحثة عن الحقيقة</div>
-        <div class="brand-en">CASE 01 // TRUTH SEEKER</div>
+        <div class="brand-ar">verifying</div>
+        <div class="brand-en">VERIFYING // CASE 01</div>
       </div>
     </div>
     <button type="button" id="adminToggleBtn" class="btn btn-admin">🔐 الأدمن</button>
@@ -415,23 +418,21 @@
 (function () {
   "use strict";
 
-  var DEFAULT_SEMINAR_CODE = "TRUTH2026";
-  var DEFAULT_FINAL_CODE = "اسألي";
   var ADMIN_EMAIL = "Admin@seminar2026";
   var ADMIN_PASS = "E3dady";
 
   var STORAGE_KEYS = {
-    config: "truth_seeker_config_v1",
-    submissions: "truth_seeker_submissions_v1",
-    session: "truth_seeker_session_v1"
+    config: "verifying_config_v2",
+    submissions: "verifying_submissions_v2",
+    session: "verifying_session_v2"
   };
 
   var QUESTIONS = [
-    "الخيط الأول: ما الذي يلفت انتباهك أولاً عندما تبدئين البحث عن الحقيقة وراء أي معلومة أو موقف؟",
-    "الخيط الثاني: كيف تفرّقين بين الانطباع السريع وبين الدليل الحقيقي الذي يمكن الاعتماد عليه؟",
-    "الخيط الثالث: ما أكثر عقبة أو تحيّز قد يبعد الباحثة عن الحقيقة أثناء الطريق؟",
-    "الخيط الرابع: لو واجهتِ معلومة متناقضة أو غامضة، ما أول خطوة عملية تتخذينها للتحقق منها؟",
-    "الخيط الخامس: ما الرسالة أو القاعدة الذهبية التي تودين تركها لزميلاتك في نهاية هذه القضية؟"
+    "هل ممكن فيديو مدته 30 ثانية يغيّر رأيك في موضوع كنتِ مقتنعة بيه؟",
+    "أكتر حاجة بتخليكي تصدقي إن الشخص اللي قدامك كلامه صح",
+    "عدد الـ views والـ likes بيأثر على رأيك في الفيديو؟",
+    "لو سمعتي تفسير ديني مختلف عن اللي اتعلمتيه، هتخافي تسألي عنه ولا هتحاولي تفهميه؟",
+    "لو حد سألك سؤال عن إيمانك ومكنتيش عارفة تردي، هتعملي ايه؟"
   ];
 
   function safeParse(raw, fallback) {
@@ -446,16 +447,12 @@
   function loadConfig() {
     var saved = safeParse(localStorage.getItem(STORAGE_KEYS.config), {});
     return {
-      seminarCode: (saved.seminarCode || DEFAULT_SEMINAR_CODE).trim(),
-      finalCode: (saved.finalCode || DEFAULT_FINAL_CODE).trim(),
       webhookUrl: (saved.webhookUrl || "").trim()
     };
   }
 
   function saveConfig(cfg) {
     localStorage.setItem(STORAGE_KEYS.config, JSON.stringify({
-      seminarCode: (cfg.seminarCode || DEFAULT_SEMINAR_CODE).trim(),
-      finalCode: (cfg.finalCode || DEFAULT_FINAL_CODE).trim(),
       webhookUrl: (cfg.webhookUrl || "").trim()
     }));
   }
@@ -473,23 +470,19 @@
     var s = safeParse(localStorage.getItem(STORAGE_KEYS.session), null);
     if (!s || typeof s !== "object") {
       return {
-        unlocked: false,
         nickname: "",
         stepIndex: 0,
         answers: ["", "", "", "", ""],
-        completed: false,
-        finalUnlocked: false
+        completed: false
       };
     }
-    var ans = Array.isArray(s.answers) ? s.answers.slice(0, 5) : ["", "", "", "", ""];
-    while (ans.length < 5) ans.push("");
+    var ans = Array.isArray(s.answers) ? s.answers.slice(0, QUESTIONS.length) : ["", "", "", "", ""];
+    while (ans.length < QUESTIONS.length) ans.push("");
     return {
-      unlocked: Boolean(s.unlocked),
       nickname: String(s.nickname || ""),
-      stepIndex: Math.max(0, Math.min(4, Number(s.stepIndex) || 0)),
+      stepIndex: Math.max(0, Math.min(QUESTIONS.length - 1, Number(s.stepIndex) || 0)),
       answers: ans,
-      completed: Boolean(s.completed),
-      finalUnlocked: Boolean(s.finalUnlocked)
+      completed: Boolean(s.completed)
     };
   }
 
@@ -539,7 +532,7 @@
 
     var adminBtn = document.getElementById("adminToggleBtn");
     if (adminBtn) {
-      adminBtn.textContent = state.view === "admin" ? "↩️ العودة للقضية" : "🔐 الأدمن";
+      adminBtn.textContent = state.view === "admin" ? "↩️ العودة" : "🔐 الأدمن";
     }
 
     if (state.view === "admin") {
@@ -552,43 +545,31 @@
   function renderPlayer(container) {
     var errHtml = state.errorMsg ? '<div class="error-box">' + escapeHtml(state.errorMsg) + '</div>' : '';
 
-    if (!state.session.unlocked) {
+    if (!(state.session.nickname || "").trim()) {
       container.innerHTML =
         '<section class="panel">' +
-          '<span class="badge">غرفة الهروب الرقمية • السيمنار</span>' +
-          '<h1 class="panel-title">ابدئي التحقيق في القضية 01</h1>' +
-          '<p class="panel-desc">أدخلي كود دخول السيمنار والاسم المستعار (النيك نيم) للبدء في تتبع الخيوط الخمسة والوصول إلى الحقيقة.</p>' +
+          '<span class="badge">verifying</span>' +
+          '<h1 class="panel-title">verifying</h1>' +
+          '<p class="panel-desc">اكتبي الاسم المستعار (Nickname) للإجابة على الأسئلة الخمسة.</p>' +
           errHtml +
           '<div class="field-group">' +
-            '<label class="field-label" for="seminarCodeInput">كود دخول السيمنار</label>' +
-            '<input id="seminarCodeInput" type="text" class="input-control" placeholder="اكتبي كود الدخول..." autocomplete="off" />' +
-          '</div>' +
-          '<div class="field-group">' +
             '<label class="field-label" for="nicknameInput">الاسم المستعار (Nickname)</label>' +
-            '<input id="nicknameInput" type="text" class="input-control" maxlength="40" placeholder="مثال: باحثة_1 أو نجمة" autocomplete="off" />' +
+            '<input id="nicknameInput" type="text" class="input-control" maxlength="40" placeholder="اكتبي اسمك المستعار..." autocomplete="off" />' +
           '</div>' +
-          '<button type="button" id="startCaseBtn" class="btn btn-primary">دخول القضية والبدء</button>' +
+          '<button type="button" id="startCaseBtn" class="btn btn-primary">متابعة إلى الأسئلة</button>' +
         '</section>';
 
       document.getElementById("startCaseBtn").onclick = function () {
-        var codeVal = (document.getElementById("seminarCodeInput").value || "").trim();
         var nickVal = (document.getElementById("nicknameInput").value || "").trim();
-        if (!codeVal || codeVal.toUpperCase() !== state.config.seminarCode.toUpperCase()) {
-          state.errorMsg = "كود دخول السيمنار غير صحيح. تحققي من الكود وحاولي مرة أخرى.";
-          render();
-          return;
-        }
         if (!nickVal) {
-          state.errorMsg = "من فضلك أدخلي الاسم المستعار (النيك نيم) أولاً.";
+          state.errorMsg = "من فضلك أدخلي الاسم المستعار أولاً.";
           render();
           return;
         }
         state.errorMsg = "";
-        state.session.unlocked = true;
         state.session.nickname = nickVal;
         state.session.stepIndex = 0;
         state.session.completed = false;
-        state.session.finalUnlocked = false;
         saveSession(state.session);
         render();
       };
@@ -596,42 +577,15 @@
     }
 
     if (state.session.completed) {
-      var finalUnlockedHtml = state.session.finalUnlocked
-        ? '<div class="info-box"><strong>تم فتح المسار الختامي!</strong> أحسنتِ يا <strong>' + escapeHtml(state.session.nickname) + '</strong>، أصبحتِ جاهزة للمرحلة التالية في السيمنار.</div>'
-        : '<div class="field-group">' +
-            '<label class="field-label" for="finalCodeInput">كود فتح المرحلة الختامية</label>' +
-            '<input id="finalCodeInput" type="text" class="input-control" placeholder="اكتبي الكود السري..." autocomplete="off" />' +
-          '</div>' +
-          '<button type="button" id="unlockFinalBtn" class="btn btn-success" style="width:100%;">تأكيد الكود الختامي</button>';
-
       container.innerHTML =
         '<section class="panel">' +
-          '<span class="badge">اكتملت الخيوط الخمسة</span>' +
-          '<h2 class="panel-title">تم تسجيل إجاباتك يا ' + escapeHtml(state.session.nickname) + '</h2>' +
-          '<p class="panel-desc">تم حفظ ملف التحقيق الخاص بكِ بنجاح. أدخلي الكود الختامي لإتمام القضية.</p>' +
-          errHtml +
-          finalUnlockedHtml +
-          '<div class="action-row" style="margin-top:16px;">' +
+          '<span class="badge">verifying</span>' +
+          '<div class="info-box">تم تسجيل إجابات <strong>' + escapeHtml(state.session.nickname) + '</strong> بنجاح. شكراً لمشاركتك.</div>' +
+          '<div class="action-row">' +
             '<button type="button" id="reviewAnswersBtn" class="btn btn-secondary">مراجعة وتعديل الإجابات</button>' +
-            '<button type="button" id="newPlayerBtn" class="btn btn-secondary">بدء مشاركة جديدة</button>' +
+            '<button type="button" id="newPlayerBtn" class="btn btn-secondary">مشاركة باسم جديد</button>' +
           '</div>' +
         '</section>';
-
-      var unlockBtn = document.getElementById("unlockFinalBtn");
-      if (unlockBtn) {
-        unlockBtn.onclick = function () {
-          var fVal = (document.getElementById("finalCodeInput").value || "").trim();
-          if (fVal === state.config.finalCode) {
-            state.errorMsg = "";
-            state.session.finalUnlocked = true;
-            saveSession(state.session);
-            render();
-          } else {
-            state.errorMsg = "الكود الختامي غير مطابق. حاولي مرة أخرى.";
-            render();
-          }
-        };
-      }
 
       document.getElementById("reviewAnswersBtn").onclick = function () {
         state.errorMsg = "";
@@ -644,12 +598,10 @@
       document.getElementById("newPlayerBtn").onclick = function () {
         state.errorMsg = "";
         state.session = {
-          unlocked: false,
           nickname: "",
           stepIndex: 0,
           answers: ["", "", "", "", ""],
-          completed: false,
-          finalUnlocked: false
+          completed: false
         };
         saveSession(state.session);
         render();
@@ -665,23 +617,23 @@
       '<section class="panel">' +
         '<div class="progress-wrap">' +
           '<div class="progress-meta">' +
-            '<span>المحققة: <strong>' + escapeHtml(state.session.nickname) + '</strong></span>' +
+            '<span class="participant-name">' + escapeHtml(state.session.nickname) + '</span>' +
             '<span>السؤال ' + (idx + 1) + ' من ' + QUESTIONS.length + ' (' + pct + '%)</span>' +
           '</div>' +
           '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
         '</div>' +
         errHtml +
         '<div class="clue-card">' +
-          '<div class="clue-tag">ملف الأدلة • سؤال ' + (idx + 1) + '</div>' +
+          '<div class="clue-tag">سؤال ' + (idx + 1) + '</div>' +
           '<p class="clue-question">' + escapeHtml(QUESTIONS[idx]) + '</p>' +
         '</div>' +
         '<div class="field-group">' +
           '<label class="field-label" for="answerInput">إجابتك</label>' +
-          '<textarea id="answerInput" class="textarea-control" placeholder="اكتبي تحليلك أو إجابتك هنا...">' + escapeHtml(currentAnswer) + '</textarea>' +
+          '<textarea id="answerInput" class="textarea-control" placeholder="اكتبي إجابتك هنا...">' + escapeHtml(currentAnswer) + '</textarea>' +
         '</div>' +
         '<div class="action-row">' +
           (idx > 0 ? '<button type="button" id="prevQuestionBtn" class="btn btn-secondary">السابق</button>' : '') +
-          '<button type="button" id="nextQuestionBtn" class="btn btn-primary">' + (idx === QUESTIONS.length - 1 ? 'إرسال الإجابات وإتمام القضية' : 'التالي') + '</button>' +
+          '<button type="button" id="nextQuestionBtn" class="btn btn-primary">' + (idx === QUESTIONS.length - 1 ? 'إرسال الإجابات' : 'التالي') + '</button>' +
         '</div>' +
       '</section>';
 
@@ -715,8 +667,7 @@
           id: "sub_" + Date.now(),
           timestamp: new Date().toISOString(),
           nickname: state.session.nickname,
-          seminarCode: state.config.seminarCode,
-          answers: state.session.answers.slice(0, 5)
+          answers: state.session.answers.slice(0, QUESTIONS.length)
         };
         state.submissions.unshift(submission);
         saveSubmissions(state.submissions);
@@ -734,9 +685,9 @@
     if (!state.adminAuthenticated) {
       container.innerHTML =
         '<section class="panel">' +
-          '<span class="badge">لوحة تحكم المشرف</span>' +
+          '<span class="badge">verifying</span>' +
           '<h2 class="panel-title">تسجيل دخول الأدمن</h2>' +
-          '<p class="panel-desc">أدخلي بريد وكلمة مرور الأدمن للوصول إلى إعدادات كود الدخول، ربط Google Sheets، واستعراض الردود.</p>' +
+          '<p class="panel-desc">أدخلي بريد وكلمة مرور الأدمن لربط Google Sheets واستعراض الردود.</p>' +
           errHtml +
           '<div class="field-group">' +
             '<label class="field-label" for="adminEmailInput">البريد الإلكتروني للأدمن</label>' +
@@ -774,14 +725,6 @@
     if (state.adminTab === "settings") {
       bodyHtml =
         '<div class="field-group">' +
-          '<label class="field-label" for="cfgSeminarCode">كود دخول السيمنار</label>' +
-          '<input id="cfgSeminarCode" type="text" class="input-control" value="' + escapeHtml(state.config.seminarCode) + '" />' +
-        '</div>' +
-        '<div class="field-group">' +
-          '<label class="field-label" for="cfgFinalCode">الكود الختامي</label>' +
-          '<input id="cfgFinalCode" type="text" class="input-control" value="' + escapeHtml(state.config.finalCode) + '" />' +
-        '</div>' +
-        '<div class="field-group">' +
           '<label class="field-label" for="cfgWebhookUrl">رابط Google Apps Script Web App (/exec)</label>' +
           '<input id="cfgWebhookUrl" type="url" dir="ltr" class="input-control" placeholder="https://script.google.com/macros/s/.../exec" value="' + escapeHtml(state.config.webhookUrl) + '" />' +
         '</div>' +
@@ -805,7 +748,7 @@
           }
           return '<div class="submission-card">' +
             '<div class="submission-head">' +
-              '<strong>👤 ' + escapeHtml(sub.nickname) + '</strong>' +
+              '<strong>' + escapeHtml(sub.nickname) + '</strong>' +
               '<span class="muted-small">' + escapeHtml(dt) + '</span>' +
             '</div>' +
             qItems +
@@ -821,12 +764,12 @@
     container.innerHTML =
       '<section class="panel">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' +
-          '<h2 class="panel-title" style="margin:0;">إدارة القضية 01</h2>' +
+          '<h2 class="panel-title" style="margin:0;">إدارة verifying</h2>' +
           statusBadge +
         '</div>' +
         errHtml +
         '<div class="tabs-bar">' +
-          '<button type="button" id="tabSettingsBtn" class="tab-btn ' + (state.adminTab === "settings" ? "active" : "") + '">كود الدخول والتعديل</button>' +
+          '<button type="button" id="tabSettingsBtn" class="tab-btn ' + (state.adminTab === "settings" ? "active" : "") + '">إعدادات الشيت</button>' +
           '<button type="button" id="tabResponsesBtn" class="tab-btn ' + (state.adminTab === "responses" ? "active" : "") + '">الردود (' + state.submissions.length + ')</button>' +
         '</div>' +
         bodyHtml +
@@ -850,19 +793,8 @@
     var saveCfgBtn = document.getElementById("saveAdminCfgBtn");
     if (saveCfgBtn) {
       saveCfgBtn.onclick = function () {
-        var sem = (document.getElementById("cfgSeminarCode").value || "").trim();
-        var fin = (document.getElementById("cfgFinalCode").value || "").trim();
         var wh = (document.getElementById("cfgWebhookUrl").value || "").trim();
-        if (!sem) {
-          state.errorMsg = "كود دخول السيمنار لا يمكن أن يكون فارغاً.";
-          render();
-          return;
-        }
-        state.config = {
-          seminarCode: sem,
-          finalCode: fin || DEFAULT_FINAL_CODE,
-          webhookUrl: wh
-        };
+        state.config = { webhookUrl: wh };
         saveConfig(state.config);
         state.errorMsg = "";
         render();
