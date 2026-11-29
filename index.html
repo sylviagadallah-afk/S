@@ -1,1224 +1,915 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>قضية 01 — الباحثة عن الحقيقة | CASE 01 — THE TRUTH SEEKER</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-primary: #050711;
-      --bg-secondary: #0b1024;
-      --bg-card: rgba(14, 20, 44, 0.82);
-      --border-glass: rgba(168, 85, 247, 0.28);
-      --purple: #a855f7;
-      --cyan: #22d3ee;
-      --emerald: #34d399;
-      --rose: #fb7185;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>قضية 01 — الباحثة عن الحقيقة | CASE 01 // TRUTH SEEKER</title>
+<style>
+  :root {
+    --bg-dark: #090c14;
+    --bg-panel: #111625;
+    --bg-card: #161d31;
+    --border-subtle: rgba(148, 163, 184, 0.16);
+    --border-accent: rgba(56, 189, 248, 0.45);
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent-cyan: #38bdf8;
+    --accent-violet: #a78bfa;
+    --accent-emerald: #34d399;
+    --accent-amber: #fbbf24;
+    --accent-rose: #fb7185;
+  }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      background-color: var(--bg-primary);
-      color: var(--text-main);
-      font-family: 'Cairo', sans-serif;
-      overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 15% 12%, rgba(168, 85, 247, 0.2), transparent 42%),
-        radial-gradient(circle at 85% 18%, rgba(34, 211, 238, 0.15), transparent 45%),
-        radial-gradient(circle at 50% 95%, rgba(126, 34, 206, 0.16), transparent 50%),
-        linear-gradient(180deg, #050711 0%, #090e20 55%, #050711 100%);
-    }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Naskh Arabic", "Cairo", sans-serif;
+    direction: rtl;
+    text-align: right;
+    line-height: 1.65;
+  }
 
-    .grid-overlay {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background-image:
-        linear-gradient(rgba(34, 211, 238, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(168, 85, 247, 0.035) 1px, transparent 1px);
-      background-size: 28px 28px;
-    }
+  body {
+    background-image:
+      linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(167, 139, 250, 0.045) 1px, transparent 1px),
+      radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14), transparent 55%);
+    background-size: 28px 28px, 28px 28px, 100% 100%;
+    padding-bottom: 48px;
+  }
 
-    .app-shell {
-      position: relative;
-      z-index: 1;
-      max-width: 540px;
-      margin: 0 auto;
-      min-height: 100vh;
-      padding: 16px 14px 44px;
-    }
+  .app-shell {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 14px;
+  }
 
-    .app-shell.wide {
-      max-width: 820px;
-    }
+  .top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(17, 22, 37, 0.92);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 12px 14px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    margin-bottom: 16px;
+  }
 
-    .latin-tag {
-      font-family: 'Space Grotesk', sans-serif;
-      letter-spacing: 0.06em;
-    }
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
 
-    .glass-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-glass);
-      border-radius: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-      padding: 20px;
-      margin-bottom: 14px;
-    }
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(167, 139, 250, 0.22));
+    border: 1px solid var(--border-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
 
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-      padding: 10px 14px;
-      border-radius: 18px;
-      background: rgba(11, 16, 36, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-    }
+  .brand-titles {
+    min-width: 0;
+  }
 
-    .brand-mini {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-    }
+  .brand-ar {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
-    .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(34, 211, 238, 0.22));
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      font-size: 18px;
-    }
+  .brand-en {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--accent-cyan);
+    font-weight: 700;
+    direction: ltr;
+    text-align: right;
+  }
 
-    .btn {
-      font-family: 'Cairo', sans-serif;
-      border: none;
-      cursor: pointer;
-      border-radius: 14px;
-      padding: 11px 16px;
-      font-size: 14px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.15s ease, opacity 0.2s ease;
-    }
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
+  .btn:active {
+    transform: scale(0.98);
+  }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--purple), #6366f1 55%, var(--cyan));
-      color: #ffffff;
-      box-shadow: 0 8px 24px rgba(168, 85, 247, 0.32);
-    }
+  .btn-admin {
+    background: rgba(251, 191, 36, 0.14);
+    color: var(--accent-amber);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    white-space: nowrap;
+  }
 
-    .btn-ghost {
-      background: rgba(30, 41, 59, 0.7);
-      color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-    }
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #7c3aed);
+    color: #ffffff;
+    width: 100%;
+    padding: 13px 18px;
+    font-size: 15px;
+    box-shadow: 0 8px 24px rgba(14, 165, 233, 0.25);
+  }
 
-    .btn-cyan {
-      background: rgba(34, 211, 238, 0.14);
-      color: var(--cyan);
-      border: 1px solid rgba(34, 211, 238, 0.4);
-    }
+  .btn-secondary {
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--text-main);
+    border: 1px solid var(--border-subtle);
+  }
 
-    .btn-rose {
-      background: rgba(251, 113, 133, 0.14);
-      color: var(--rose);
-      border: 1px solid rgba(251, 113, 133, 0.35);
-    }
+  .btn-success {
+    background: rgba(52, 211, 153, 0.16);
+    color: var(--accent-emerald);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+  }
 
-    .btn-emerald {
-      background: rgba(52, 211, 153, 0.15);
-      color: var(--emerald);
-      border: 1px solid rgba(52, 211, 153, 0.38);
-    }
+  .btn-danger {
+    background: rgba(251, 113, 133, 0.14);
+    color: var(--accent-rose);
+    border: 1px solid rgba(251, 113, 133, 0.35);
+  }
 
-    .input-field, .textarea-field, .select-field {
-      width: 100%;
-      font-family: 'Cairo', sans-serif;
-      background: rgba(5, 7, 17, 0.78);
-      color: var(--text-main);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 15px;
-      padding: 13px 15px;
-      font-size: 15px;
-      outline: none;
-    }
+  .panel {
+    background: rgba(17, 22, 37, 0.94);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    margin-bottom: 14px;
+  }
 
-    .input-field:focus, .textarea-field:focus, .select-field:focus {
-      border-color: var(--cyan);
-    }
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent-cyan);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    margin-bottom: 10px;
+  }
 
-    .textarea-field {
-      min-height: 180px;
-      resize: vertical;
-      line-height: 1.85;
-      font-size: 16px;
-    }
+  .panel-title {
+    margin: 0 0 8px 0;
+    font-size: 20px;
+    font-weight: 800;
+  }
 
-    .hero-title {
-      margin: 0 0 8px;
-      font-size: clamp(23px, 6vw, 31px);
-      font-weight: 900;
-      line-height: 1.3;
-      background: linear-gradient(90deg, #ffffff 10%, #d8b4fe 52%, #67e8f9 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+  .panel-desc {
+    margin: 0 0 16px 0;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
 
-    .progress-track {
-      width: 100%;
-      height: 11px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      overflow: hidden;
-      margin-bottom: 8px;
-    }
+  .field-group {
+    margin-bottom: 14px;
+  }
 
-    .progress-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--purple), var(--cyan));
-      transition: width 0.3s ease;
-    }
+  .field-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #e2e8f0;
+  }
 
-    .folder-card {
-      padding: 16px;
-      border-radius: 18px;
-      background: rgba(12, 18, 40, 0.86);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      margin-bottom: 10px;
-      cursor: pointer;
-    }
+  .input-control, .textarea-control {
+    width: 100%;
+    background: #0b0f1c;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: var(--text-main);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+  }
 
-    .folder-card.unlocked {
-      border-color: rgba(34, 211, 238, 0.42);
-    }
+  .input-control:focus, .textarea-control:focus {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+  }
 
-    .folder-card.completed {
-      border-color: rgba(52, 211, 153, 0.45);
-    }
+  .textarea-control {
+    min-height: 105px;
+    resize: vertical;
+  }
 
-    .folder-card.locked {
-      opacity: 0.72;
-      border-color: rgba(168, 85, 247, 0.25);
-      cursor: not-allowed;
-    }
+  .error-box {
+    background: rgba(251, 113, 133, 0.14);
+    border: 1px solid rgba(251, 113, 133, 0.4);
+    color: #fecdd3;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-    }
+  .info-box {
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    color: #bae6fd;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
 
-    .pill-unlocked {
-      background: rgba(34, 211, 238, 0.14);
-      color: var(--cyan);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-    }
+  .progress-wrap {
+    margin-bottom: 14px;
+  }
 
-    .pill-locked {
-      background: rgba(168, 85, 247, 0.14);
-      color: #d8b4fe;
-      border: 1px solid rgba(168, 85, 247, 0.3);
-    }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
 
-    .pill-completed {
-      background: rgba(52, 211, 153, 0.15);
-      color: var(--emerald);
-      border: 1px solid rgba(52, 211, 153, 0.38);
-    }
+  .progress-track {
+    height: 8px;
+    background: #0b0f1c;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+  }
 
-    .alert-box {
-      padding: 12px 14px;
-      border-radius: 14px;
-      font-size: 13.5px;
-      font-weight: 600;
-      line-height: 1.6;
-      margin-bottom: 14px;
-    }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-violet));
+    transition: width 0.25s ease;
+  }
 
-    .alert-error {
-      background: rgba(251, 113, 133, 0.14);
-      border: 1px solid rgba(251, 113, 133, 0.4);
-      color: #fecdd3;
-    }
+  .clue-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
 
-    .alert-success {
-      background: rgba(52, 211, 153, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      color: #a7f3d0;
-    }
+  .clue-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-violet);
+    margin-bottom: 6px;
+  }
 
-    .alert-info {
-      background: rgba(34, 211, 238, 0.12);
-      border: 1px solid rgba(34, 211, 238, 0.32);
-      color: #bae6fd;
-    }
+  .clue-question {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+  }
 
-    .final-code-box {
-      margin: 18px auto;
-      padding: 18px 24px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(34, 211, 238, 0.18));
-      border: 1px solid rgba(34, 211, 238, 0.55);
-      text-align: center;
-    }
+  .action-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
 
-    .tabs-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+  .action-row > .btn {
+    flex: 1 1 140px;
+  }
 
-    .tab-btn {
-      padding: 10px;
-      border-radius: 13px;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      background: rgba(15, 23, 42, 0.75);
-      color: var(--text-muted);
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
+  .tabs-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
 
-    .tab-btn.active {
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(34, 211, 238, 0.2));
-      border-color: var(--cyan);
-      color: #ffffff;
-    }
+  .tab-btn {
+    flex: 1 1 120px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    background: #0b0f1c;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
 
-    .answer-record {
-      padding: 14px;
-      border-radius: 16px;
-      background: rgba(8, 12, 28, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      margin-bottom: 10px;
-    }
+  .tab-btn.active {
+    background: rgba(56, 189, 248, 0.16);
+    color: var(--accent-cyan);
+    border-color: var(--border-accent);
+  }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(2, 4, 10, 0.82);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+  }
 
-    .modal-card {
-      width: 100%;
-      max-width: 440px;
-      padding: 22px;
-      border-radius: 22px;
-      background: #0b1126;
-      border: 1px solid rgba(168, 85, 247, 0.38);
-    }
+  .status-connected {
+    background: rgba(52, 211, 153, 0.16);
+    color: var(--accent-emerald);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+  }
 
-    .switch-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(8, 12, 28, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      margin-bottom: 12px;
-    }
+  .status-local {
+    background: rgba(251, 191, 36, 0.14);
+    color: var(--accent-amber);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+  }
 
-    .hidden {
-      display: none !important;
-    }
-  </style>
+  .submission-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+
+  .submission-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 8px;
+  }
+
+  .answer-item {
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  .answer-q {
+    color: var(--accent-cyan);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .answer-a {
+    color: var(--text-main);
+    white-space: pre-wrap;
+  }
+
+  .muted-small {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+</style>
 </head>
 <body>
-  <div class="grid-overlay"></div>
-  <div id="app-shell" class="app-shell">
-    <header class="topbar">
-      <div class="brand-mini" onclick="handleBrandClick()">
-        <div class="brand-badge">🔎</div>
-        <div>
-          <div style="font-size: 13px; font-weight: 800; color: #fff;">قضية 01 — الباحثة عن الحقيقة</div>
-          <div class="latin-tag" style="font-size: 10.5px; color: var(--cyan);">CASE 01 // TRUTH SEEKER</div>
-        </div>
+<div class="app-shell">
+  <header class="top-header">
+    <div class="brand-group">
+      <div class="brand-icon">🔍</div>
+      <div class="brand-titles">
+        <div class="brand-ar">قضية 01 — الباحثة عن الحقيقة</div>
+        <div class="brand-en">CASE 01 // TRUTH SEEKER</div>
       </div>
-
-      <div style="display: flex; align-items: center; gap: 8px;">
-        <span id="header-nick-badge" class="hidden" style="font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 11px; background: rgba(168, 85, 247, 0.16); border: 1px solid rgba(168, 85, 247, 0.35); color: #e9d5ff;"></span>
-        <button id="admin-btn" class="btn btn-ghost" style="padding: 8px 12px; font-size: 12.5px;" onclick="openAdminModal()">🔐 الأدمن</button>
-        <button id="admin-logout-btn" class="btn btn-rose hidden" style="padding: 8px 12px; font-size: 12.5px;" onclick="logoutAdmin()">خروج الأدمن</button>
-      </div>
-    </header>
-
-    <main id="main-container"></main>
-  </div>
-
-  <!-- نافذة دخول الأدمن -->
-  <div id="admin-modal" class="modal-backdrop hidden" onclick="closeAdminModal()">
-    <div class="modal-card" onclick="event.stopPropagation()">
-      <div class="latin-tag" style="font-size: 11px; color: var(--cyan); margin-bottom: 4px;">ADMIN AUTHENTICATION</div>
-      <h3 style="margin: 0 0 12px; font-size: 19px; font-weight: 900;">دخول لوحة تحكم الأدمن</h3>
-      <div id="admin-login-error" class="alert-box alert-error hidden"></div>
-      <form onsubmit="submitAdminLogin(event)">
-        <label style="display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px;">البريد الإلكتروني للأدمن</label>
-        <input id="admin-email-input" type="email" class="input-field" placeholder="Admin@seminar2026" required style="margin-bottom: 12px;" />
-        <label style="display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px;">كلمة المرور</label>
-        <input id="admin-pass-input" type="password" class="input-field" placeholder="••••••••" required style="margin-bottom: 16px;" />
-        <div style="display: flex; gap: 10px;">
-          <button type="submit" class="btn btn-primary" style="flex: 1;">دخول</button>
-          <button type="button" class="btn btn-ghost" onclick="closeAdminModal()">إلغاء</button>
-        </div>
-      </form>
     </div>
-  </div>
+    <button type="button" id="adminToggleBtn" class="btn btn-admin">🔐 الأدمن</button>
+  </header>
 
-  <!-- نافذة تعديل إجابة -->
-  <div id="edit-answer-modal" class="modal-backdrop hidden" onclick="closeEditModal()">
-    <div class="modal-card" onclick="event.stopPropagation()">
-      <h3 id="edit-modal-title" style="margin: 0 0 10px; font-size: 18px; font-weight: 900;">تعديل إجابة</h3>
-      <form onsubmit="submitAdminEditAnswer(event)">
-        <textarea id="edit-modal-textarea" dir="rtl" class="textarea-field" style="margin-bottom: 14px;"></textarea>
-        <div style="display: flex; gap: 10px;">
-          <button type="submit" class="btn btn-primary" style="flex: 1;">حفظ التعديل</button>
-          <button type="button" class="btn btn-ghost" onclick="closeEditModal()">إلغاء</button>
-        </div>
-      </form>
-    </div>
-  </div>
+  <main id="main-container"></main>
+</div>
 
-  <script>
-    const ADMIN_EMAIL = "Admin@seminar2026";
-    const ADMIN_PASSWORD = "E3dady";
+<script>
+(function () {
+  "use strict";
 
-    // ضعي هنا رابط Google Apps Script Web App بعد نشره (اختياري)
-    // مثال: "https://script.google.com/macros/s/AKfycbx.../exec"
-    const GOOGLE_SHEETS_WEBHOOK_URL = window.__SHEETS_WEBHOOK_URL__ || "";
+  var DEFAULT_SEMINAR_CODE = "TRUTH2026";
+  var DEFAULT_FINAL_CODE = "اسألي";
+  var ADMIN_EMAIL = "Admin@seminar2026";
+  var ADMIN_PASS = "E3dady";
 
-    const QUESTIONS = [
-      { id: "q1", code: "EVIDENCE 01", label: "الدليل 01", title: "الومضة السريعة", prompt: "هل ممكن فيديو مدته 30 ثانية يغيّر رأيك في موضوع كنتِ مقتنعة بيه؟" },
-      { id: "q2", code: "EVIDENCE 02", label: "الدليل 02", title: "ميزان الثقة", prompt: "أكتر حاجة بتخليكي تصدقي إن الشخص اللي قدامك كلامه صح؟" },
-      { id: "q3", code: "EVIDENCE 03", label: "الدليل 03", title: "اختلاف التفسير", prompt: "لو سمعتي تفسير ديني مختلف عن اللي اتعلمتيه، هتعملي إيه؟" },
-      { id: "q4", code: "EVIDENCE 04", label: "الدليل 04", title: "وهم الأرقام", prompt: "هل عدد الـ Views والـ Likes بيأثر على رأيك في الفيديو؟ وليه؟" },
-      { id: "q5", code: "EVIDENCE 05", label: "الدليل 05", title: "لحظة التوقف", prompt: "لو حد سألك سؤال عن إيمانك ومكنتيش عارفة تردي، هتعملي إيه؟" }
-    ];
+  var STORAGE_KEYS = {
+    config: "truth_seeker_config_v1",
+    submissions: "truth_seeker_submissions_v1",
+    session: "truth_seeker_session_v1"
+  };
 
-    const KEYS = {
-      state: "case01_sheets_state_v1",
-      nick: "case01_sheets_nick_v1",
-      gate: "case01_sheets_gate_v1",
-      admin: "case01_sheets_admin_v1"
+  var QUESTIONS = [
+    "الخيط الأول: ما الذي يلفت انتباهك أولاً عندما تبدئين البحث عن الحقيقة وراء أي معلومة أو موقف؟",
+    "الخيط الثاني: كيف تفرّقين بين الانطباع السريع وبين الدليل الحقيقي الذي يمكن الاعتماد عليه؟",
+    "الخيط الثالث: ما أكثر عقبة أو تحيّز قد يبعد الباحثة عن الحقيقة أثناء الطريق؟",
+    "الخيط الرابع: لو واجهتِ معلومة متناقضة أو غامضة، ما أول خطوة عملية تتخذينها للتحقق منها؟",
+    "الخيط الخامس: ما الرسالة أو القاعدة الذهبية التي تودين تركها لزميلاتك في نهاية هذه القضية؟"
+  ];
+
+  function safeParse(raw, fallback) {
+    if (!raw) return fallback;
+    try {
+      return JSON.parse(raw);
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function loadConfig() {
+    var saved = safeParse(localStorage.getItem(STORAGE_KEYS.config), {});
+    return {
+      seminarCode: (saved.seminarCode || DEFAULT_SEMINAR_CODE).trim(),
+      finalCode: (saved.finalCode || DEFAULT_FINAL_CODE).trim(),
+      webhookUrl: (saved.webhookUrl || "").trim()
+    };
+  }
+
+  function saveConfig(cfg) {
+    localStorage.setItem(STORAGE_KEYS.config, JSON.stringify({
+      seminarCode: (cfg.seminarCode || DEFAULT_SEMINAR_CODE).trim(),
+      finalCode: (cfg.finalCode || DEFAULT_FINAL_CODE).trim(),
+      webhookUrl: (cfg.webhookUrl || "").trim()
+    }));
+  }
+
+  function loadSubmissions() {
+    var list = safeParse(localStorage.getItem(STORAGE_KEYS.submissions), []);
+    return Array.isArray(list) ? list : [];
+  }
+
+  function saveSubmissions(list) {
+    localStorage.setItem(STORAGE_KEYS.submissions, JSON.stringify(list));
+  }
+
+  function loadSession() {
+    var s = safeParse(localStorage.getItem(STORAGE_KEYS.session), null);
+    if (!s || typeof s !== "object") {
+      return {
+        unlocked: false,
+        nickname: "",
+        stepIndex: 0,
+        answers: ["", "", "", "", ""],
+        completed: false,
+        finalUnlocked: false
+      };
+    }
+    var ans = Array.isArray(s.answers) ? s.answers.slice(0, 5) : ["", "", "", "", ""];
+    while (ans.length < 5) ans.push("");
+    return {
+      unlocked: Boolean(s.unlocked),
+      nickname: String(s.nickname || ""),
+      stepIndex: Math.max(0, Math.min(4, Number(s.stepIndex) || 0)),
+      answers: ans,
+      completed: Boolean(s.completed),
+      finalUnlocked: Boolean(s.finalUnlocked)
+    };
+  }
+
+  function saveSession(s) {
+    localStorage.setItem(STORAGE_KEYS.session, JSON.stringify(s));
+  }
+
+  var state = {
+    config: loadConfig(),
+    submissions: loadSubmissions(),
+    session: loadSession(),
+    view: "player",
+    adminAuthenticated: false,
+    adminTab: "settings",
+    errorMsg: ""
+  };
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function sendToGoogleSheet(payload) {
+    var url = (state.config.webhookUrl || "").trim();
+    if (!url) {
+      return Promise.resolve({ sent: false, reason: "no_webhook" });
+    }
+    return fetch(url, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).then(function () {
+      return { sent: true };
+    }).catch(function () {
+      return { sent: false, reason: "network_error" };
+    });
+  }
+
+  function render() {
+    var container = document.getElementById("main-container");
+    if (!container) return;
+
+    var adminBtn = document.getElementById("adminToggleBtn");
+    if (adminBtn) {
+      adminBtn.textContent = state.view === "admin" ? "↩️ العودة للقضية" : "🔐 الأدمن";
+    }
+
+    if (state.view === "admin") {
+      renderAdmin(container);
+    } else {
+      renderPlayer(container);
+    }
+  }
+
+  function renderPlayer(container) {
+    var errHtml = state.errorMsg ? '<div class="error-box">' + escapeHtml(state.errorMsg) + '</div>' : '';
+
+    if (!state.session.unlocked) {
+      container.innerHTML =
+        '<section class="panel">' +
+          '<span class="badge">غرفة الهروب الرقمية • السيمنار</span>' +
+          '<h1 class="panel-title">ابدئي التحقيق في القضية 01</h1>' +
+          '<p class="panel-desc">أدخلي كود دخول السيمنار والاسم المستعار (النيك نيم) للبدء في تتبع الخيوط الخمسة والوصول إلى الحقيقة.</p>' +
+          errHtml +
+          '<div class="field-group">' +
+            '<label class="field-label" for="seminarCodeInput">كود دخول السيمنار</label>' +
+            '<input id="seminarCodeInput" type="text" class="input-control" placeholder="اكتبي كود الدخول..." autocomplete="off" />' +
+          '</div>' +
+          '<div class="field-group">' +
+            '<label class="field-label" for="nicknameInput">الاسم المستعار (Nickname)</label>' +
+            '<input id="nicknameInput" type="text" class="input-control" maxlength="40" placeholder="مثال: باحثة_1 أو نجمة" autocomplete="off" />' +
+          '</div>' +
+          '<button type="button" id="startCaseBtn" class="btn btn-primary">دخول القضية والبدء</button>' +
+        '</section>';
+
+      document.getElementById("startCaseBtn").onclick = function () {
+        var codeVal = (document.getElementById("seminarCodeInput").value || "").trim();
+        var nickVal = (document.getElementById("nicknameInput").value || "").trim();
+        if (!codeVal || codeVal.toUpperCase() !== state.config.seminarCode.toUpperCase()) {
+          state.errorMsg = "كود دخول السيمنار غير صحيح. تحققي من الكود وحاولي مرة أخرى.";
+          render();
+          return;
+        }
+        if (!nickVal) {
+          state.errorMsg = "من فضلك أدخلي الاسم المستعار (النيك نيم) أولاً.";
+          render();
+          return;
+        }
+        state.errorMsg = "";
+        state.session.unlocked = true;
+        state.session.nickname = nickVal;
+        state.session.stepIndex = 0;
+        state.session.completed = false;
+        state.session.finalUnlocked = false;
+        saveSession(state.session);
+        render();
+      };
+      return;
+    }
+
+    if (state.session.completed) {
+      var finalUnlockedHtml = state.session.finalUnlocked
+        ? '<div class="info-box"><strong>تم فتح المسار الختامي!</strong> أحسنتِ يا <strong>' + escapeHtml(state.session.nickname) + '</strong>، أصبحتِ جاهزة للمرحلة التالية في السيمنار.</div>'
+        : '<div class="field-group">' +
+            '<label class="field-label" for="finalCodeInput">كود فتح المرحلة الختامية</label>' +
+            '<input id="finalCodeInput" type="text" class="input-control" placeholder="اكتبي الكود السري..." autocomplete="off" />' +
+          '</div>' +
+          '<button type="button" id="unlockFinalBtn" class="btn btn-success" style="width:100%;">تأكيد الكود الختامي</button>';
+
+      container.innerHTML =
+        '<section class="panel">' +
+          '<span class="badge">اكتملت الخيوط الخمسة</span>' +
+          '<h2 class="panel-title">تم تسجيل إجاباتك يا ' + escapeHtml(state.session.nickname) + '</h2>' +
+          '<p class="panel-desc">تم حفظ ملف التحقيق الخاص بكِ بنجاح. أدخلي الكود الختامي لإتمام القضية.</p>' +
+          errHtml +
+          finalUnlockedHtml +
+          '<div class="action-row" style="margin-top:16px;">' +
+            '<button type="button" id="reviewAnswersBtn" class="btn btn-secondary">مراجعة وتعديل الإجابات</button>' +
+            '<button type="button" id="newPlayerBtn" class="btn btn-secondary">بدء مشاركة جديدة</button>' +
+          '</div>' +
+        '</section>';
+
+      var unlockBtn = document.getElementById("unlockFinalBtn");
+      if (unlockBtn) {
+        unlockBtn.onclick = function () {
+          var fVal = (document.getElementById("finalCodeInput").value || "").trim();
+          if (fVal === state.config.finalCode) {
+            state.errorMsg = "";
+            state.session.finalUnlocked = true;
+            saveSession(state.session);
+            render();
+          } else {
+            state.errorMsg = "الكود الختامي غير مطابق. حاولي مرة أخرى.";
+            render();
+          }
+        };
+      }
+
+      document.getElementById("reviewAnswersBtn").onclick = function () {
+        state.errorMsg = "";
+        state.session.completed = false;
+        state.session.stepIndex = 0;
+        saveSession(state.session);
+        render();
+      };
+
+      document.getElementById("newPlayerBtn").onclick = function () {
+        state.errorMsg = "";
+        state.session = {
+          unlocked: false,
+          nickname: "",
+          stepIndex: 0,
+          answers: ["", "", "", "", ""],
+          completed: false,
+          finalUnlocked: false
+        };
+        saveSession(state.session);
+        render();
+      };
+      return;
+    }
+
+    var idx = state.session.stepIndex;
+    var pct = Math.round(((idx + 1) / QUESTIONS.length) * 100);
+    var currentAnswer = state.session.answers[idx] || "";
+
+    container.innerHTML =
+      '<section class="panel">' +
+        '<div class="progress-wrap">' +
+          '<div class="progress-meta">' +
+            '<span>المحققة: <strong>' + escapeHtml(state.session.nickname) + '</strong></span>' +
+            '<span>السؤال ' + (idx + 1) + ' من ' + QUESTIONS.length + ' (' + pct + '%)</span>' +
+          '</div>' +
+          '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
+        '</div>' +
+        errHtml +
+        '<div class="clue-card">' +
+          '<div class="clue-tag">ملف الأدلة • سؤال ' + (idx + 1) + '</div>' +
+          '<p class="clue-question">' + escapeHtml(QUESTIONS[idx]) + '</p>' +
+        '</div>' +
+        '<div class="field-group">' +
+          '<label class="field-label" for="answerInput">إجابتك</label>' +
+          '<textarea id="answerInput" class="textarea-control" placeholder="اكتبي تحليلك أو إجابتك هنا...">' + escapeHtml(currentAnswer) + '</textarea>' +
+        '</div>' +
+        '<div class="action-row">' +
+          (idx > 0 ? '<button type="button" id="prevQuestionBtn" class="btn btn-secondary">السابق</button>' : '') +
+          '<button type="button" id="nextQuestionBtn" class="btn btn-primary">' + (idx === QUESTIONS.length - 1 ? 'إرسال الإجابات وإتمام القضية' : 'التالي') + '</button>' +
+        '</div>' +
+      '</section>';
+
+    var prevBtn = document.getElementById("prevQuestionBtn");
+    if (prevBtn) {
+      prevBtn.onclick = function () {
+        state.session.answers[idx] = document.getElementById("answerInput").value;
+        state.errorMsg = "";
+        state.session.stepIndex = Math.max(0, idx - 1);
+        saveSession(state.session);
+        render();
+      };
+    }
+
+    document.getElementById("nextQuestionBtn").onclick = function () {
+      var val = (document.getElementById("answerInput").value || "").trim();
+      if (!val) {
+        state.errorMsg = "اكتبي إجابة للسؤال الحالي قبل الانتقال.";
+        render();
+        return;
+      }
+      state.session.answers[idx] = val;
+      state.errorMsg = "";
+
+      if (idx < QUESTIONS.length - 1) {
+        state.session.stepIndex = idx + 1;
+        saveSession(state.session);
+        render();
+      } else {
+        var submission = {
+          id: "sub_" + Date.now(),
+          timestamp: new Date().toISOString(),
+          nickname: state.session.nickname,
+          seminarCode: state.config.seminarCode,
+          answers: state.session.answers.slice(0, 5)
+        };
+        state.submissions.unshift(submission);
+        saveSubmissions(state.submissions);
+        state.session.completed = true;
+        saveSession(state.session);
+        sendToGoogleSheet(submission);
+        render();
+      }
+    };
+  }
+
+  function renderAdmin(container) {
+    var errHtml = state.errorMsg ? '<div class="error-box">' + escapeHtml(state.errorMsg) + '</div>' : '';
+
+    if (!state.adminAuthenticated) {
+      container.innerHTML =
+        '<section class="panel">' +
+          '<span class="badge">لوحة تحكم المشرف</span>' +
+          '<h2 class="panel-title">تسجيل دخول الأدمن</h2>' +
+          '<p class="panel-desc">أدخلي بريد وكلمة مرور الأدمن للوصول إلى إعدادات كود الدخول، ربط Google Sheets، واستعراض الردود.</p>' +
+          errHtml +
+          '<div class="field-group">' +
+            '<label class="field-label" for="adminEmailInput">البريد الإلكتروني للأدمن</label>' +
+            '<input id="adminEmailInput" type="email" class="input-control" placeholder="Admin@seminar2026" autocomplete="off" />' +
+          '</div>' +
+          '<div class="field-group">' +
+            '<label class="field-label" for="adminPassInput">كلمة المرور</label>' +
+            '<input id="adminPassInput" type="password" class="input-control" placeholder="••••••••" autocomplete="off" />' +
+          '</div>' +
+          '<button type="button" id="adminLoginBtn" class="btn btn-primary">دخول لوحة الأدمن</button>' +
+        '</section>';
+
+      document.getElementById("adminLoginBtn").onclick = function () {
+        var em = (document.getElementById("adminEmailInput").value || "").trim();
+        var pw = (document.getElementById("adminPassInput").value || "").trim();
+        if (em === ADMIN_EMAIL && pw === ADMIN_PASS) {
+          state.errorMsg = "";
+          state.adminAuthenticated = true;
+          state.adminTab = "settings";
+          render();
+        } else {
+          state.errorMsg = "بيانات الدخول غير صحيحة.";
+          render();
+        }
+      };
+      return;
+    }
+
+    var isConnected = Boolean((state.config.webhookUrl || "").trim());
+    var statusBadge = isConnected
+      ? '<span class="status-pill status-connected">● CONNECTED — Google Sheets Webhook</span>'
+      : '<span class="status-pill status-local">● LOCAL ONLY — لم يُضف رابط Webhook بعد</span>';
+
+    var bodyHtml = "";
+    if (state.adminTab === "settings") {
+      bodyHtml =
+        '<div class="field-group">' +
+          '<label class="field-label" for="cfgSeminarCode">كود دخول السيمنار</label>' +
+          '<input id="cfgSeminarCode" type="text" class="input-control" value="' + escapeHtml(state.config.seminarCode) + '" />' +
+        '</div>' +
+        '<div class="field-group">' +
+          '<label class="field-label" for="cfgFinalCode">الكود الختامي</label>' +
+          '<input id="cfgFinalCode" type="text" class="input-control" value="' + escapeHtml(state.config.finalCode) + '" />' +
+        '</div>' +
+        '<div class="field-group">' +
+          '<label class="field-label" for="cfgWebhookUrl">رابط Google Apps Script Web App (/exec)</label>' +
+          '<input id="cfgWebhookUrl" type="url" dir="ltr" class="input-control" placeholder="https://script.google.com/macros/s/.../exec" value="' + escapeHtml(state.config.webhookUrl) + '" />' +
+        '</div>' +
+        '<button type="button" id="saveAdminCfgBtn" class="btn btn-primary">حفظ الإعدادات</button>';
+    } else {
+      if (state.submissions.length === 0) {
+        bodyHtml = '<p class="panel-desc">لا توجد إجابات مسجلة محلياً حتى الآن.</p>';
+      } else {
+        bodyHtml = state.submissions.map(function (sub) {
+          var qItems = (sub.answers || []).map(function (ans, i) {
+            return '<div class="answer-item">' +
+              '<span class="answer-q">سؤال ' + (i + 1) + ': ' + escapeHtml(QUESTIONS[i] || "") + '</span>' +
+              '<div class="answer-a">' + escapeHtml(ans) + '</div>' +
+            '</div>';
+          }).join("");
+          var dt = "";
+          try {
+            dt = new Date(sub.timestamp).toLocaleString("ar-EG");
+          } catch (e) {
+            dt = sub.timestamp || "";
+          }
+          return '<div class="submission-card">' +
+            '<div class="submission-head">' +
+              '<strong>👤 ' + escapeHtml(sub.nickname) + '</strong>' +
+              '<span class="muted-small">' + escapeHtml(dt) + '</span>' +
+            '</div>' +
+            qItems +
+          '</div>';
+        }).join("");
+      }
+      bodyHtml +=
+        '<div class="action-row">' +
+          '<button type="button" id="clearSubsBtn" class="btn btn-danger">مسح السجل المحلي</button>' +
+        '</div>';
+    }
+
+    container.innerHTML =
+      '<section class="panel">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' +
+          '<h2 class="panel-title" style="margin:0;">إدارة القضية 01</h2>' +
+          statusBadge +
+        '</div>' +
+        errHtml +
+        '<div class="tabs-bar">' +
+          '<button type="button" id="tabSettingsBtn" class="tab-btn ' + (state.adminTab === "settings" ? "active" : "") + '">كود الدخول والتعديل</button>' +
+          '<button type="button" id="tabResponsesBtn" class="tab-btn ' + (state.adminTab === "responses" ? "active" : "") + '">الردود (' + state.submissions.length + ')</button>' +
+        '</div>' +
+        bodyHtml +
+        '<div style="margin-top:14px;">' +
+          '<button type="button" id="adminLogoutBtn" class="btn btn-secondary" style="width:100%;">تسجيل خروج الأدمن</button>' +
+        '</div>' +
+      '</section>';
+
+    document.getElementById("tabSettingsBtn").onclick = function () {
+      state.adminTab = "settings";
+      state.errorMsg = "";
+      render();
     };
 
-    function getDefaultState() {
-      const now = new Date().toISOString();
-      return {
-        seminarCode: "TRUTH2026",
-        requireSeminarCode: true,
-        allowEditing: true,
-        sheetsWebhookUrl: GOOGLE_SHEETS_WEBHOOK_URL,
-        releases: {
-          q1: { unlocked: true, scheduledAt: "" },
-          q2: { unlocked: true, scheduledAt: "" },
-          q3: { unlocked: true, scheduledAt: "" },
-          q4: { unlocked: true, scheduledAt: "" },
-          q5: { unlocked: true, scheduledAt: "" }
-        },
-        participants: {}
-      };
-    }
+    document.getElementById("tabResponsesBtn").onclick = function () {
+      state.adminTab = "responses";
+      state.errorMsg = "";
+      render();
+    };
 
-    function loadState() {
-      try {
-        const raw = window.localStorage.getItem(KEYS.state);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            ...getDefaultState(),
-            ...parsed,
-            sheetsWebhookUrl: parsed.sheetsWebhookUrl || GOOGLE_SHEETS_WEBHOOK_URL,
-            releases: { ...getDefaultState().releases, ...(parsed.releases || {}) },
-            participants: parsed.participants || {}
-          };
+    var saveCfgBtn = document.getElementById("saveAdminCfgBtn");
+    if (saveCfgBtn) {
+      saveCfgBtn.onclick = function () {
+        var sem = (document.getElementById("cfgSeminarCode").value || "").trim();
+        var fin = (document.getElementById("cfgFinalCode").value || "").trim();
+        var wh = (document.getElementById("cfgWebhookUrl").value || "").trim();
+        if (!sem) {
+          state.errorMsg = "كود دخول السيمنار لا يمكن أن يكون فارغاً.";
+          render();
+          return;
         }
-      } catch (e) {}
-      const def = getDefaultState();
-      saveState(def);
-      return def;
-    }
-
-    function saveState(next) {
-      appState = next;
-      try {
-        window.localStorage.setItem(KEYS.state, JSON.stringify(next));
-      } catch (e) {}
-    }
-
-    async function sendToGoogleSheets(payload) {
-      const url = (appState.sheetsWebhookUrl || "").trim();
-      if (!url) return false;
-      try {
-        await fetch(url, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        return true;
-      } catch (err) {
-        console.warn("Google Sheets webhook warning:", err);
-        return false;
-      }
-    }
-
-    function normalizeNick(val) {
-      return (val || "").trim().replace(/\s+/g, "_");
-    }
-
-    function isReleased(rel) {
-      if (!rel) return false;
-      if (rel.unlocked) return true;
-      if (rel.scheduledAt) {
-        const t = new Date(rel.scheduledAt).getTime();
-        if (!Number.isNaN(t) && Date.now() >= t) return true;
-      }
-      return false;
-    }
-
-    function formatDate(iso) {
-      if (!iso) return "—";
-      try {
-        return new Date(iso).toLocaleString("ar-EG", {
-          year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
-        });
-      } catch (e) {
-        return iso;
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    let appState = loadState();
-    let currentNick = window.sessionStorage.getItem(KEYS.nick) || "";
-    let linkGranted = window.sessionStorage.getItem(KEYS.gate) === "1";
-    let isAdmin = window.sessionStorage.getItem(KEYS.admin) === "1";
-    let currentView = currentNick ? "dashboard" : "welcome";
-    let activeQuestionId = "q1";
-    let isEditingQuestion = false;
-    let flashError = "";
-    let flashSuccess = "";
-    let adminTab = "answers";
-    let adminSearch = "";
-    let adminFilterQ = "ALL";
-    let adminNotice = "";
-    let editTarget = null;
-
-    function syncHeader() {
-      const badge = document.getElementById("header-nick-badge");
-      const adminBtn = document.getElementById("admin-btn");
-      const logoutBtn = document.getElementById("admin-logout-btn");
-      const shell = document.getElementById("app-shell");
-
-      shell.className = currentView === "admin" ? "app-shell wide" : "app-shell";
-
-      if (currentNick && currentView !== "admin") {
-        badge.textContent = currentNick;
-        badge.classList.remove("hidden");
-      } else {
-        badge.classList.add("hidden");
-      }
-
-      if (currentView === "admin" && isAdmin) {
-        adminBtn.classList.add("hidden");
-        logoutBtn.classList.remove("hidden");
-      } else {
-        adminBtn.classList.remove("hidden");
-        logoutBtn.classList.add("hidden");
-      }
-    }
-
-    function handleBrandClick() {
-      flashError = "";
-      flashSuccess = "";
-      if (currentView === "admin") return;
-      currentView = currentNick ? "dashboard" : "welcome";
-      render();
-    }
-
-    function render() {
-      syncHeader();
-      const container = document.getElementById("main-container");
-
-      if (currentView === "admin" && isAdmin) {
-        container.innerHTML = renderAdminView();
-        return;
-      }
-
-      if (appState.requireSeminarCode && !linkGranted) {
-        container.innerHTML = renderSeminarGate();
-        return;
-      }
-
-      if (currentView === "welcome") {
-        container.innerHTML = renderWelcomeView();
-      } else if (currentView === "dashboard") {
-        container.innerHTML = renderDashboardView();
-      } else if (currentView === "question") {
-        container.innerHTML = renderQuestionView();
-      } else if (currentView === "final") {
-        container.innerHTML = renderFinalView();
-      } else {
-        container.innerHTML = renderWelcomeView();
-      }
-    }
-
-    function renderSeminarGate() {
-      return `
-        <section class="glass-card">
-          <div class="latin-tag" style="font-size: 11px; color: var(--cyan); margin-bottom: 6px;">SEMINAR ACCESS GATE</div>
-          <h1 class="hero-title">CASE 01 — THE TRUTH SEEKER</h1>
-          <p style="color: var(--text-muted); font-size: 14px; line-height: 1.7; margin-top: 0;">
-            هذا الرابط مخصص لمشاركي السيمنار. أدخلي كود الدخول للانتقال إلى شاشة التحقيق.
-          </p>
-          ${flashError ? `<div class="alert-box alert-error">${escapeHtml(flashError)}</div>` : ""}
-          <form onsubmit="submitSeminarGate(event)">
-            <label style="display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 8px;">كود دخول السيمنار</label>
-            <input id="gate-code-input" type="text" class="input-field" placeholder="مثال: TRUTH2026" style="margin-bottom: 14px; text-align: center; font-weight: 800;" />
-            <button type="submit" class="btn btn-primary" style="width: 100%;">الدخول إلى الملف</button>
-          </form>
-        </section>
-      `;
-    }
-
-    function submitSeminarGate(e) {
-      e.preventDefault();
-      flashError = "";
-      const val = (document.getElementById("gate-code-input").value || "").trim();
-      if (!val || val.toUpperCase() !== (appState.seminarCode || "").trim().toUpperCase()) {
-        flashError = "كود السيمنار غير صحيح.";
-        render();
-        return;
-      }
-      linkGranted = true;
-      window.sessionStorage.setItem(KEYS.gate, "1");
-      render();
-    }
-
-    function renderWelcomeView() {
-      return `
-        <section class="glass-card">
-          <div style="display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(168, 85, 247, 0.16); border: 1px solid rgba(168, 85, 247, 0.35); color: #e9d5ff; font-size: 12px; font-weight: 700; margin-bottom: 12px;">
-            ملف تحقيق فردي تفاعلي
-          </div>
-          <h1 class="hero-title">CASE 01 — THE TRUTH SEEKER</h1>
-          <p style="color: var(--cyan); font-weight: 800; font-size: 15px; margin: 0 0 6px;">خمسة أسئلة. خمسة أدلة. حقيقة واحدة.</p>
-          <p class="latin-tag" style="color: var(--text-muted); font-size: 12px; margin: 0 0 18px;">Five questions. Five clues. One final truth.</p>
-          ${flashError ? `<div class="alert-box alert-error">${escapeHtml(flashError)}</div>` : ""}
-          <form onsubmit="submitNickname(event)">
-            <label for="nick-input" style="display: block; font-size: 14px; font-weight: 800; margin-bottom: 8px;">اكتبي الاسم المستعار (النيك نيم)</label>
-            <input id="nick-input" type="text" class="input-field" placeholder="مثال: نجمة، باحثة، نور..." maxlength="32" required style="margin-bottom: 10px;" />
-            <div style="font-size: 12.5px; color: var(--text-muted); line-height: 1.6; margin-bottom: 18px;">
-              لا يُطلب بريد إلكتروني أو اسم حقيقي. إدخال نفس النيك نيم لاحقاً يرجّعك لتقدمك مباشرة.
-            </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">ابدئي التحقيق ✨</button>
-          </form>
-        </section>
-      `;
-    }
-
-    async function submitNickname(e) {
-      e.preventDefault();
-      flashError = "";
-      flashSuccess = "";
-      const clean = normalizeNick(document.getElementById("nick-input").value);
-      if (clean.length < 2) {
-        flashError = "من فضلك أدخلي اسم مستعار لا يقل عن حرفين.";
-        render();
-        return;
-      }
-      const now = new Date().toISOString();
-      const existing = appState.participants[clean];
-      const nextParticipants = {
-        ...appState.participants,
-        [clean]: existing
-          ? { ...existing, updatedAt: now }
-          : { nickname: clean, joinedAt: now, answers: {} }
-      };
-      saveState({ ...appState, participants: nextParticipants });
-      currentNick = clean;
-      window.sessionStorage.setItem(KEYS.nick, clean);
-
-      await sendToGoogleSheets({
-        event: "join",
-        nickname: clean,
-        joinedAt: now
-      });
-
-      currentView = "dashboard";
-      render();
-    }
-
-    function renderDashboardView() {
-      const participant = appState.participants[currentNick] || { answers: {} };
-      const doneCount = QUESTIONS.filter((q) => Boolean(participant.answers?.[q.id]?.text)).length;
-      const pct = Math.round((doneCount / QUESTIONS.length) * 100);
-      const allDone = doneCount === QUESTIONS.length;
-
-      const foldersHtml = QUESTIONS.map((q) => {
-        const isDone = Boolean(participant.answers?.[q.id]?.text);
-        const unlocked = isReleased(appState.releases[q.id]);
-
-        let cardClass = "folder-card locked";
-        let pillClass = "pill-locked";
-        let statusText = "قريباً (COMING SOON)";
-        let icon = "🔒";
-        let actionText = "مقفول من الإدارة";
-
-        if (isDone) {
-          cardClass = "folder-card completed";
-          pillClass = "pill-completed";
-          statusText = "مكتمل (COMPLETED)";
-          icon = "✅";
-          actionText = appState.allowEditing ? "عرض أو تعديل الإجابة ←" : "تم التسليم ←";
-        } else if (unlocked) {
-          cardClass = "folder-card unlocked";
-          pillClass = "pill-unlocked";
-          statusText = "متاح الآن (UNLOCKED)";
-          icon = "📂";
-          actionText = "فتح السؤال والإجابة ←";
-        }
-
-        return `
-          <div class="${cardClass}" onclick="openQuestion('${q.id}')">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
-              <div style="font-weight: 800; font-size: 15px;">${icon} ${escapeHtml(q.label)} — ${escapeHtml(q.title)}</div>
-              <span class="pill ${pillClass}">${statusText}</span>
-            </div>
-            <p style="margin: 0 0 10px; font-size: 14px; color: #cbd5e1; line-height: 1.65;">${escapeHtml(q.prompt)}</p>
-            <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted);">
-              <span class="latin-tag">${q.code}</span>
-              <span style="font-weight: 700; color: ${isDone ? "var(--emerald)" : unlocked ? "var(--cyan)" : "#c4b5fd"};">${actionText}</span>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      return `
-        <div class="glass-card">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <div>
-              <div class="latin-tag" style="font-size: 11px; color: var(--cyan);">INVESTIGATION DASHBOARD</div>
-              <h2 style="margin: 2px 0 0; font-size: 19px; font-weight: 900;">مرحباً يا ${escapeHtml(currentNick)}</h2>
-            </div>
-            <div style="text-align: left;">
-              <div style="font-size: 18px; font-weight: 900; color: var(--cyan);">${doneCount} / ${QUESTIONS.length}</div>
-              <div style="font-size: 11.5px; color: var(--text-muted);">أدلة مكتملة</div>
-            </div>
-          </div>
-          <div class="progress-track"><div class="progress-fill" style="width: ${pct}%;"></div></div>
-          <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted);">
-            <span>نسبة الإنجاز: ${pct}%</span>
-            <span>${allDone ? "اكتملت جميع الأدلة!" : "افتحي الأدلة المتاحة وأجيبي بصدق"}</span>
-          </div>
-        </div>
-
-        ${flashError ? `<div class="alert-box alert-error">${escapeHtml(flashError)}</div>` : ""}
-
-        ${allDone ? `
-          <div class="glass-card" style="border-color: rgba(52, 211, 153, 0.5); background: rgba(16, 185, 129, 0.12);">
-            <div style="font-weight: 900; font-size: 15.5px; color: #a7f3d0; margin-bottom: 6px;">🎉 أنهيتِ كل الأدلة الخمسة!</div>
-            <p style="margin: 0 0 12px; font-size: 13.5px; color: #e2e8f0;">كود النهاية والرسالة الختامية جاهزان الآن للعرض.</p>
-            <button class="btn btn-emerald" style="width: 100%;" onclick="currentView = 'final'; render();">عرض شاشة النهاية وكود الحل 🔓</button>
-          </div>
-        ` : ""}
-
-        <div>${foldersHtml}</div>
-
-        <div style="margin-top: 8px; display: flex; justify-content: space-between; align-items: center;">
-          <button class="btn btn-ghost" style="font-size: 12.5px; padding: 9px 12px;" onclick="switchNickname()">تغيير النيك نيم</button>
-          <span class="latin-tag" style="font-size: 11px; color: var(--text-muted);">CASE 01 // TRUTH SEEKER</span>
-        </div>
-      `;
-    }
-
-    function switchNickname() {
-      currentNick = "";
-      window.sessionStorage.removeItem(KEYS.nick);
-      flashError = "";
-      flashSuccess = "";
-      currentView = "welcome";
-      render();
-    }
-
-    function openQuestion(qId) {
-      flashError = "";
-      flashSuccess = "";
-      const participant = appState.participants[currentNick] || { answers: {} };
-      const saved = participant.answers?.[qId];
-      const unlocked = isReleased(appState.releases[qId]);
-      if (!unlocked && !saved) {
-        flashError = "هذا الدليل مقفول حالياً ولا يمكن فتحه قبل إتاحته.";
-        render();
-        return;
-      }
-      activeQuestionId = qId;
-      isEditingQuestion = !saved || appState.allowEditing;
-      currentView = "question";
-      render();
-    }
-
-    function renderQuestionView() {
-      const q = QUESTIONS.find((item) => item.id === activeQuestionId) || QUESTIONS[0];
-      const participant = appState.participants[currentNick] || { answers: {} };
-      const saved = participant.answers?.[q.id] || null;
-      const unlocked = isReleased(appState.releases[q.id]);
-
-      return `
-        <section class="glass-card">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px;">
-            <span class="pill pill-unlocked">${escapeHtml(q.label)} • <span class="latin-tag">${q.code}</span></span>
-            <button class="btn btn-ghost" style="padding: 7px 12px; font-size: 12.5px;" onclick="currentView = 'dashboard'; flashError = ''; flashSuccess = ''; render();">← العودة للوحة الأدلة</button>
-          </div>
-
-          <h2 dir="rtl" style="margin: 0 0 16px; font-size: 19px; font-weight: 900; line-height: 1.65; text-align: right;">${escapeHtml(q.prompt)}</h2>
-
-          ${flashError ? `<div class="alert-box alert-error">${escapeHtml(flashError)}</div>` : ""}
-          ${flashSuccess ? `<div class="alert-box alert-success">${escapeHtml(flashSuccess)}</div>` : ""}
-
-          ${!unlocked && !saved ? `
-            <div class="alert-box alert-info">هذا الدليل غير متاح حالياً. يمكنكِ العودة إلى لوحة الأدلة ومتابعة الأدلة المفتوحة.</div>
-          ` : `
-            <form onsubmit="submitQuestionAnswer(event)">
-              <label for="answer-textarea" style="display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 8px; color: #cbd5e1;">اكتبي إجابتك هنا بحرية:</label>
-              <textarea id="answer-textarea" dir="rtl" class="textarea-field" placeholder="اكتبي رأيك وتفكيرك هنا..." ${!isEditingQuestion ? "disabled" : ""} style="margin-bottom: 12px;">${escapeHtml(saved?.text || "")}</textarea>
-              ${saved ? `<div style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">آخر إرسال: ${formatDate(saved.submittedAt)}</div>` : ""}
-              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                ${isEditingQuestion ? `
-                  <button type="submit" class="btn btn-primary" style="flex: 1;">${saved ? "حفظ التعديل" : "إرسال الإجابة"}</button>
-                ` : (appState.allowEditing && unlocked ? `
-                  <button type="button" class="btn btn-cyan" style="flex: 1;" onclick="isEditingQuestion = true; render();">تعديل الإجابة</button>
-                ` : "")}
-                <button type="button" class="btn btn-ghost" onclick="currentView = 'dashboard'; render();">لوحة التحقيق</button>
-              </div>
-            </form>
-          `}
-        </section>
-      `;
-    }
-
-    async function submitQuestionAnswer(e) {
-      e.preventDefault();
-      flashError = "";
-      flashSuccess = "";
-      const q = QUESTIONS.find((item) => item.id === activeQuestionId) || QUESTIONS[0];
-      if (!isReleased(appState.releases[q.id])) {
-        flashError = "هذا الدليل مقفول حالياً ولا يقبل إجابات.";
-        render();
-        return;
-      }
-      const text = (document.getElementById("answer-textarea").value || "").trim();
-      if (!text) {
-        flashError = "من فضلك اكتبي إجابتك قبل الإرسال.";
-        render();
-        return;
-      }
-      const participant = appState.participants[currentNick];
-      if (!participant) {
-        flashError = "جلسة المشاركة غير موجودة.";
-        render();
-        return;
-      }
-      const now = new Date().toISOString();
-      const nextParticipants = {
-        ...appState.participants,
-        [currentNick]: {
-          ...participant,
-          updatedAt: now,
-          answers: {
-            ...(participant.answers || {}),
-            [q.id]: { text, submittedAt: now }
-          }
-        }
-      };
-      saveState({ ...appState, participants: nextParticipants });
-
-      const sentToSheet = await sendToGoogleSheets({
-        event: "answer",
-        nickname: currentNick,
-        questionCode: q.code,
-        questionLabel: q.label,
-        questionPrompt: q.prompt,
-        answer: text,
-        submittedAt: now
-      });
-
-      isEditingQuestion = false;
-      flashSuccess = sentToSheet
-        ? "تم حفظ إجابتك وإرسالها إلى Google Sheets بنجاح!"
-        : "تم حفظ إجابتك بنجاح وتسجيلها.";
-      render();
-    }
-
-    function renderFinalView() {
-      return `
-        <section class="glass-card" style="text-align: center;">
-          <div class="latin-tag" style="font-size: 12px; color: var(--emerald); font-weight: 700; margin-bottom: 8px;">INVESTIGATION COMPLETED</div>
-          <h1 class="hero-title">اكتمل التحقيق بنجاح</h1>
-          <p style="color: var(--text-muted); font-size: 14px; margin: 0 0 14px;">أحسنتِ يا <strong style="color: #fff;">${escapeHtml(currentNick)}</strong>، أتممتِ جميع الأدلة الخمسة للقضية.</p>
-
-          <div class="final-code-box">
-            <div style="font-size: 12.5px; color: #bae6fd; margin-bottom: 6px; font-weight: 700;">كود النهاية (Final Code)</div>
-            <div style="font-size: 34px; font-weight: 900; color: #ffffff;">اسألي</div>
-          </div>
-
-          <div dir="rtl" style="padding: 18px; border-radius: 16px; background: rgba(8, 12, 28, 0.78); border: 1px solid rgba(168, 85, 247, 0.28); font-size: 16px; font-weight: 700; line-height: 1.85; color: #f1f5f9; margin-bottom: 18px;">
-            مش كل معلومة بنسمعها حقيقة، ومش كل سؤال بنسأله معناه إن عندنا شك. المهم نعرف نسأل، ونبحث، ونتأكد، ونفهم.
-          </div>
-
-          <button class="btn btn-ghost" style="width: 100%;" onclick="currentView = 'dashboard'; render();">العودة إلى لوحة الأدلة</button>
-        </section>
-      `;
-    }
-
-    function openAdminModal() {
-      if (isAdmin) {
-        currentView = "admin";
-        render();
-        return;
-      }
-      document.getElementById("admin-login-error").classList.add("hidden");
-      document.getElementById("admin-email-input").value = "";
-      document.getElementById("admin-pass-input").value = "";
-      document.getElementById("admin-modal").classList.remove("hidden");
-    }
-
-    function closeAdminModal() {
-      document.getElementById("admin-modal").classList.add("hidden");
-    }
-
-    function submitAdminLogin(e) {
-      e.preventDefault();
-      const email = (document.getElementById("admin-email-input").value || "").trim();
-      const pass = (document.getElementById("admin-pass-input").value || "").trim();
-      const errBox = document.getElementById("admin-login-error");
-      if (email.toLowerCase() !== ADMIN_EMAIL.toLowerCase() || pass !== ADMIN_PASSWORD) {
-        errBox.textContent = "بيانات دخول الأدمن غير صحيحة.";
-        errBox.classList.remove("hidden");
-        return;
-      }
-      isAdmin = true;
-      window.sessionStorage.setItem(KEYS.admin, "1");
-      closeAdminModal();
-      currentView = "admin";
-      render();
-    }
-
-    function logoutAdmin() {
-      isAdmin = false;
-      window.sessionStorage.removeItem(KEYS.admin);
-      currentView = currentNick ? "dashboard" : "welcome";
-      render();
-    }
-
-    function renderAdminView() {
-      const pList = Object.values(appState.participants);
-      const totalAnswers = pList.reduce(
-        (sum, p) => sum + QUESTIONS.filter((q) => Boolean(p.answers?.[q.id]?.text)).length,
-        0
-      );
-
-      let tabBody = "";
-      if (adminTab === "answers") {
-        const qQuery = adminSearch.trim().toLowerCase();
-        const records = [];
-        pList.forEach((p) => {
-          const nick = p.nickname || "";
-          if (qQuery && !nick.toLowerCase().includes(qQuery)) return;
-          const done = QUESTIONS.filter((q) => Boolean(p.answers?.[q.id]?.text)).length;
-          QUESTIONS.forEach((q) => {
-            if (adminFilterQ !== "ALL" && adminFilterQ !== q.id) return;
-            const ans = p.answers?.[q.id];
-            if (!ans || !ans.text) return;
-            records.push({ nick, done, q, ans });
-          });
-        });
-
-        const summaryHtml = pList
-          .filter((p) => !qQuery || (p.nickname || "").toLowerCase().includes(qQuery))
-          .map((p) => {
-            const done = QUESTIONS.filter((q) => Boolean(p.answers?.[q.id]?.text)).length;
-            return `<span style="padding: 7px 12px; border-radius: 12px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.18); font-size: 12.5px;"><strong>${escapeHtml(p.nickname)}</strong> <span style="color: var(--cyan); font-weight: 800;">(${done}/5)</span></span>`;
-          }).join("");
-
-        const recordsHtml = records.length === 0
-          ? `<div class="alert-box alert-info">لا توجد إجابات مسجلة على هذا الجهاز بعد. لو ربطتي Google Sheets، الإجابات بتظهر مباشرة داخل الجدول في حسابك على Google Sheets.</div>`
-          : records.map((r) => `
-              <div class="answer-record">
-                <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
-                  <div>
-                    <strong style="color: var(--cyan); font-size: 14.5px;">${escapeHtml(r.nick)}</strong>
-                    <span class="pill pill-unlocked" style="margin-right: 6px;">${escapeHtml(r.q.label)} • تقدم ${r.done}/5</span>
-                  </div>
-                  <div style="font-size: 11.5px; color: var(--text-muted);">${formatDate(r.ans.submittedAt)}</div>
-                </div>
-                <div style="font-size: 12.5px; color: #94a3b8; margin-bottom: 6px;">السؤال: ${escapeHtml(r.q.prompt)}</div>
-                <div dir="rtl" style="font-size: 14.5px; line-height: 1.75; white-space: pre-wrap; margin-bottom: 10px;">${escapeHtml(r.ans.text)}</div>
-                <button class="btn btn-ghost" style="padding: 6px 11px; font-size: 12px;" onclick="openEditModal('${escapeHtml(r.nick)}', '${r.q.id}')">✏️ تعديل الإجابة</button>
-              </div>
-            `).join("");
-
-        tabBody = `
-          <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-bottom: 14px;">
-            <input type="text" class="input-field" placeholder="ابحثي بالنيك نيم..." value="${escapeHtml(adminSearch)}" oninput="adminSearch = this.value; render();" />
-            <select class="select-field" style="width: auto;" onchange="adminFilterQ = this.value; render();">
-              <option value="ALL" ${adminFilterQ === "ALL" ? "selected" : ""}>كل الأدلة (01 - 05)</option>
-              ${QUESTIONS.map((q) => `<option value="${q.id}" ${adminFilterQ === q.id ? "selected" : ""}>${escapeHtml(q.label)}</option>`).join("")}
-            </select>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;">${summaryHtml}</div>
-          ${recordsHtml}
-        `;
-      } else if (adminTab === "schedule") {
-        tabBody = `
-          <form onsubmit="saveScheduleForm(event)">
-            ${QUESTIONS.map((q) => {
-              const rel = appState.releases[q.id] || { unlocked: false, scheduledAt: "" };
-              const activeNow = isReleased(rel);
-              return `
-                <div class="answer-record">
-                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px;">
-                    <div>
-                      <strong>${escapeHtml(q.label)} — ${escapeHtml(q.title)}</strong>
-                      <span class="pill ${activeNow ? "pill-unlocked" : "pill-locked"}" style="margin-right: 8px;">${activeNow ? "مفتوح" : "مقفول"}</span>
-                    </div>
-                    <button type="button" class="btn ${rel.unlocked ? "btn-rose" : "btn-cyan"}" style="padding: 7px 12px; font-size: 12.5px;" onclick="toggleLock('${q.id}')">${rel.unlocked ? "قفل الدليل" : "فتح الدليل"}</button>
-                  </div>
-                  <label style="display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 5px;">جدولة فتح تلقائي (اختياري):</label>
-                  <input id="sched-${q.id}" type="datetime-local" class="input-field" style="padding: 9px 12px; font-size: 13px;" value="${escapeHtml(rel.scheduledAt || "")}" />
-                </div>
-              `;
-            }).join("")}
-            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">حفظ جدول الفتح التلقائي</button>
-          </form>
-        `;
-      } else {
-        tabBody = `
-          <form onsubmit="saveSettingsForm(event)">
-            <div class="switch-row">
-              <div>
-                <div style="font-weight: 800; font-size: 14px;">اشتراط كود دخول السيمنار للّينك</div>
-                <div style="font-size: 12px; color: var(--text-muted);">يمنع الدخول للّينك بدون إدخال كود السيمنار</div>
-              </div>
-              <input id="req-code-checkbox" type="checkbox" ${appState.requireSeminarCode ? "checked" : ""} style="width: 20px; height: 20px;" />
-            </div>
-            <div style="margin-bottom: 12px;">
-              <label style="display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px;">كود دخول السيمنار الحالي</label>
-              <input id="seminar-code-field" type="text" class="input-field" value="${escapeHtml(appState.seminarCode)}" />
-            </div>
-            <div style="margin-bottom: 12px;">
-              <label style="display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px;">رابط Google Sheets Web App لاستقبال الإجابات</label>
-              <input id="sheets-url-field" type="url" class="input-field" placeholder="https://script.google.com/macros/s/.../exec" value="${escapeHtml(appState.sheetsWebhookUrl || "")}" />
-            </div>
-            <div class="switch-row">
-              <div>
-                <div style="font-weight: 800; font-size: 14px;">السماح للمشاركين بتعديل إجاباتهم</div>
-                <div style="font-size: 12px; color: var(--text-muted);">يتيح تعديل إجابة سابقة في دليل مفتوح</div>
-              </div>
-              <input id="allow-edit-checkbox" type="checkbox" ${appState.allowEditing ? "checked" : ""} style="width: 20px; height: 20px;" />
-            </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%;">حفظ الإعدادات</button>
-          </form>
-        `;
-      }
-
-      return `
-        <section class="glass-card">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
-            <div>
-              <div class="latin-tag" style="font-size: 11px; color: var(--cyan);">PROTECTED ADMIN CONSOLE</div>
-              <h2 style="margin: 2px 0 0; font-size: 20px; font-weight: 900;">لوحة تحكم المشرف — قضية 01</h2>
-            </div>
-            <button class="btn btn-emerald" onclick="exportCsv()">⬇️ تصدير الإجابات (CSV)</button>
-          </div>
-
-          ${adminNotice ? `<div class="alert-box alert-info">${escapeHtml(adminNotice)}</div>` : ""}
-
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 16px;">
-            <div style="padding: 12px; border-radius: 14px; background: rgba(8, 12, 28, 0.75); border: 1px solid rgba(148, 163, 184, 0.16);">
-              <div style="font-size: 12px; color: var(--text-muted);">إجمالي المشاركات</div>
-              <div style="font-size: 20px; font-weight: 900; color: var(--cyan);">${pList.length}</div>
-            </div>
-            <div style="padding: 12px; border-radius: 14px; background: rgba(8, 12, 28, 0.75); border: 1px solid rgba(148, 163, 184, 0.16);">
-              <div style="font-size: 12px; color: var(--text-muted);">إجمالي الإجابات</div>
-              <div style="font-size: 20px; font-weight: 900; color: #d8b4fe;">${totalAnswers}</div>
-            </div>
-            <div style="padding: 12px; border-radius: 14px; background: rgba(8, 12, 28, 0.75); border: 1px solid rgba(148, 163, 184, 0.16);">
-              <div style="font-size: 12px; color: var(--text-muted);">ربط الشيت</div>
-              <div class="latin-tag" style="font-size: 15px; font-weight: 800; color: ${appState.sheetsWebhookUrl ? "var(--emerald)" : "var(--rose)"}; margin-top: 4px;">${appState.sheetsWebhookUrl ? "CONNECTED" : "OFF"}</div>
-            </div>
-          </div>
-
-          <div class="tabs-bar">
-            <button type="button" class="tab-btn ${adminTab === "answers" ? "active" : ""}" onclick="adminTab = 'answers'; render();">المشاركون والإجابات</button>
-            <button type="button" class="tab-btn ${adminTab === "schedule" ? "active" : ""}" onclick="adminTab = 'schedule'; render();">فتح/قفل والجدولة</button>
-            <button type="button" class="tab-btn ${adminTab === "settings" ? "active" : ""}" onclick="adminTab = 'settings'; render();">كود الدخول والتعديل</button>
-          </div>
-
-          ${tabBody}
-        </section>
-      `;
-    }
-
-    function toggleLock(qId) {
-      const curr = appState.releases[qId] || { unlocked: false, scheduledAt: "" };
-      const nextReleases = {
-        ...appState.releases,
-        [qId]: { ...curr, unlocked: !curr.unlocked }
-      };
-      saveState({ ...appState, releases: nextReleases });
-      adminNotice = "تم تحديث حالة الدليل فوراً.";
-      render();
-    }
-
-    function saveScheduleForm(e) {
-      e.preventDefault();
-      const nextReleases = { ...appState.releases };
-      QUESTIONS.forEach((q) => {
-        const inp = document.getElementById("sched-" + q.id);
-        nextReleases[q.id] = {
-          ...(nextReleases[q.id] || { unlocked: false }),
-          scheduledAt: inp ? inp.value : ""
+        state.config = {
+          seminarCode: sem,
+          finalCode: fin || DEFAULT_FINAL_CODE,
+          webhookUrl: wh
         };
-      });
-      saveState({ ...appState, releases: nextReleases });
-      adminNotice = "تم حفظ جدول الفتح التلقائي.";
-      render();
-    }
-
-    function saveSettingsForm(e) {
-      e.preventDefault();
-      const reqCode = document.getElementById("req-code-checkbox").checked;
-      const codeVal = (document.getElementById("seminar-code-field").value || "").trim() || "TRUTH2026";
-      const sheetUrl = (document.getElementById("sheets-url-field").value || "").trim();
-      const allowEdit = document.getElementById("allow-edit-checkbox").checked;
-      saveState({
-        ...appState,
-        requireSeminarCode: reqCode,
-        seminarCode: codeVal,
-        sheetsWebhookUrl: sheetUrl,
-        allowEditing: allowEdit
-      });
-      adminNotice = "تم حفظ الإعدادات بنجاح.";
-      render();
-    }
-
-    function openEditModal(nick, qId) {
-      const text = appState.participants[nick]?.answers?.[qId]?.text || "";
-      editTarget = { nick, qId };
-      document.getElementById("edit-modal-title").textContent = "تعديل إجابة: " + nick;
-      document.getElementById("edit-modal-textarea").value = text;
-      document.getElementById("edit-answer-modal").classList.remove("hidden");
-    }
-
-    function closeEditModal() {
-      editTarget = null;
-      document.getElementById("edit-answer-modal").classList.add("hidden");
-    }
-
-    function submitAdminEditAnswer(e) {
-      e.preventDefault();
-      if (!editTarget) return;
-      const text = (document.getElementById("edit-modal-textarea").value || "").trim();
-      if (!text) return;
-      const p = appState.participants[editTarget.nick];
-      if (!p) return;
-      const now = new Date().toISOString();
-      const nextParticipants = {
-        ...appState.participants,
-        [editTarget.nick]: {
-          ...p,
-          answers: {
-            ...(p.answers || {}),
-            [editTarget.qId]: {
-              text,
-              submittedAt: p.answers?.[editTarget.qId]?.submittedAt || now
-            }
-          }
-        }
+        saveConfig(state.config);
+        state.errorMsg = "";
+        render();
+        var infoDiv = document.createElement("div");
+        infoDiv.className = "info-box";
+        infoDiv.style.marginTop = "12px";
+        infoDiv.textContent = "تم حفظ الإعدادات بنجاح.";
+        container.firstChild.appendChild(infoDiv);
       };
-      saveState({ ...appState, participants: nextParticipants });
-      closeEditModal();
-      adminNotice = "تم تعديل الإجابة وحفظها.";
+    }
+
+    var clearBtn = document.getElementById("clearSubsBtn");
+    if (clearBtn) {
+      clearBtn.onclick = function () {
+        state.submissions = [];
+        saveSubmissions([]);
+        render();
+      };
+    }
+
+    document.getElementById("adminLogoutBtn").onclick = function () {
+      state.adminAuthenticated = false;
+      state.view = "player";
+      state.errorMsg = "";
       render();
-    }
+    };
+  }
 
-    function exportCsv() {
-      const headers = ["الاسم المستعار", "كود الدليل", "السؤال", "الإجابة", "تاريخ الإرسال"];
-      const rows = [headers];
-      Object.keys(appState.participants).sort().forEach((nick) => {
-        const p = appState.participants[nick];
-        QUESTIONS.forEach((q) => {
-          const ans = p.answers?.[q.id];
-          if (ans && ans.text) {
-            rows.push([p.nickname || nick, q.code, q.prompt, ans.text, formatDate(ans.submittedAt)]);
-          }
-        });
-      });
-      const csv = rows.map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
-      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "case01-truth-seeker-answers.csv";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
+  var adminToggle = document.getElementById("adminToggleBtn");
+  if (adminToggle) {
+    adminToggle.onclick = function () {
+      state.errorMsg = "";
+      if (state.view === "admin") {
+        state.view = "player";
+      } else {
+        state.view = "admin";
+      }
+      render();
+    };
+  }
 
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
     render();
-  </script>
+  }
+})();
+</script>
 </body>
 </html>
